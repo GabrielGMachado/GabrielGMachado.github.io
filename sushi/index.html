@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tsukimori Sushi · Delivery de comida japonesa em São Leopoldo/RS</title>
+<meta name="description" content="Sushi feito na hora em São Leopoldo/RS. Combinados, temakis, hot rolls e pratos quentes com delivery no Vale do Sinos. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#0B0D0F">
+<script>document.documentElement.classList.add('js')</script>
+<meta property="og:title" content="Tsukimori Sushi · São Leopoldo/RS">
+<meta property="og:description" content="Peixe fresco, arroz temperado na casa e delivery em São Leopoldo e região.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=1200&q=70">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" fetchpriority="high"
+  imagesrcset="https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=720&q=70 720w, https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=1200&q=70 1200w, https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=1920&q=70 1920w"
+  imagesizes="100vw">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#0B0D0F; --bg-2:#101317; --card:#14181C; --line:rgba(236,231,223,.11); --line-2:rgba(236,231,223,.22);
+  --paper:#ECE7DF; --soft:#CFC9BF; --muted:#9EA3A6;
+  --shu:#C8372B; --shu-2:#DA4A3C; --shu-t:#EF7366; --gold:#C8A970;
+  --wa:#25D366; --ink:#0B0D0F;
+  --r:4px; --pad:20px; --max:1200px;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --body:"Zen Kaku Gothic New",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--paper);font:400 16px/1.7 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.12;letter-spacing:-.01em;margin:0}
+p{margin:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--paper);color:var(--ink);padding:10px 14px;font-weight:700}
+.skip:focus{top:12px}
+.eyebrow{display:flex;align-items:center;gap:12px;font:500 12px/1.3 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.eyebrow .jp{flex:none;white-space:nowrap;font:500 13px/1 var(--display);letter-spacing:.2em;color:var(--shu-t)}
+.eyebrow::after{content:"";flex:0 0 32px;height:1px;background:currentColor;opacity:.5}
+.h2{font-size:clamp(32px,8vw,56px);margin-top:16px}
+.h2 em{font-style:normal;color:var(--shu-t)}
+.lead{color:var(--soft);margin-top:16px;max-width:52ch}
+section{padding:88px 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:var(--r);border:0;font:700 15px/1 var(--body);letter-spacing:.04em;text-decoration:none;transition:transform .3s var(--ease),background-color .25s,box-shadow .25s,color .25s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-shu{background:var(--shu);color:#fff;box-shadow:0 14px 34px -14px rgba(200,55,43,.8)}
+.btn-shu:hover{background:var(--shu-2);transform:translateY(-2px)}
+.btn-line{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1px var(--line-2)}
+.btn-line:hover{box-shadow:inset 0 0 0 1px var(--paper)}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(11,13,15,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr.is-scrolled{border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.hanko{width:34px;height:34px;flex:none}
+.logo-t{display:flex;flex-direction:column;line-height:1}
+.logo-t b{font:700 21px/1 var(--display);letter-spacing:.04em}
+.logo-t small{font:500 9.5px/1 var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.nav{display:none;gap:2px}
+.nav a{text-decoration:none;font-size:14px;letter-spacing:.06em;color:var(--soft);padding:8px 14px;position:relative;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:1px;background:var(--shu-t);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover{color:var(--paper)}
+.nav a:hover::after{transform:none}
+.hdr .btn{min-height:42px;padding:0 16px;font-size:13px}
+.hdr .btn .long{display:none}
+
+/* hero */
+.hero{position:relative;padding:0 0 56px;overflow:hidden}
+.hero-media{position:relative}
+.hero-media img{width:100%;aspect-ratio:390/330;object-fit:cover;object-position:62% 50%}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,15,0) 40%,rgba(11,13,15,.7) 75%,var(--bg) 100%)}
+.kanji{position:absolute;right:14px;top:16px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;margin:0;font:800 14px/1 var(--display);color:rgba(236,231,223,.75)}
+.kanji i{font-style:normal;writing-mode:vertical-rl;letter-spacing:.45em}
+.kanji span{width:22px;height:22px;background:var(--shu);color:#fff;font-size:13px;display:grid;place-items:center;border-radius:2px}
+.hero-copy{position:relative;z-index:2;margin-top:-64px}
+.hero h1{font-size:clamp(40px,11.5vw,84px);font-weight:800;line-height:1.06;margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--shu-t)}
+.hero .sub{color:var(--soft);font-size:17px;margin-top:18px;max-width:44ch}
+.ctas{display:grid;gap:12px;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:34px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.facts li{padding:16px 8px 0 0;font-size:12px;letter-spacing:.04em;color:var(--muted);line-height:1.4}
+.facts li+li{padding-left:14px;border-left:1px solid var(--line)}
+.facts strong{display:block;font:700 24px/1.1 var(--display);color:var(--paper);letter-spacing:0;margin-bottom:4px}
+.facts .stars{color:var(--gold);font-size:13px}
+.offer{position:absolute;left:var(--pad);top:14px;z-index:2;background:rgba(11,13,15,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line-2);padding:10px 14px 11px;font:500 10.5px/1.3 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.offer b{display:block;font:700 20px/1.1 var(--display);letter-spacing:0;text-transform:none;color:var(--paper);margin-top:4px}
+.offer b small{font:500 13px var(--body);color:var(--muted);margin-left:4px;letter-spacing:0}
+
+/* pillars */
+.pillars{border-block:1px solid var(--line);background:var(--bg-2)}
+.pillars ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:1fr 1fr}
+.pillars li{padding:22px var(--pad);display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--line)}
+.pillars li:nth-child(odd){border-right:1px solid var(--line)}
+.pillars li:nth-last-child(-n+2){border-bottom:0}
+.pillars i{font:700 22px/1 var(--display);font-style:normal;color:var(--shu-t);flex:none;margin-top:2px}
+.pillars b{display:block;font:700 15px/1.3 var(--display);color:var(--paper)}
+.pillars span{display:block;font-size:13px;color:var(--muted);line-height:1.45;margin-top:3px}
+
+/* destaques */
+.grid-3{display:grid;gap:28px;margin-top:44px}
+.sig{display:flex;flex-direction:column;position:relative}
+.sig-img{position:relative;overflow:hidden;border-radius:var(--r)}
+.sig-img img{width:100%;aspect-ratio:4/3.4;object-fit:cover;transition:transform 1s var(--ease),filter .6s}
+.sig:hover .sig-img img{transform:scale(1.04)}
+.sig-tag{position:absolute;left:0;top:18px;background:var(--shu);color:#fff;padding:7px 12px 7px 14px;font:700 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
+.sig-num{position:absolute;right:14px;bottom:8px;font:800 64px/1 var(--display);color:rgba(236,231,223,.88);text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.sig-body{padding:22px 0 0;display:flex;flex-direction:column;gap:10px;flex:1}
+.sig h3{font-size:27px}
+.sig h3 small{display:block;font:500 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.sig p{color:var(--soft);font-size:15px}
+.sig-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.price{font:700 25px/1 var(--display);font-variant-numeric:tabular-nums}
+.price small{font:500 13px var(--body);color:var(--muted);margin-right:4px}
+
+/* cardápio */
+.menu{background:var(--bg-2);border-block:1px solid var(--line);position:relative}
+.tabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;margin:36px calc(var(--pad)*-1) 0;padding:0 var(--pad);border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:50px;padding:0 16px;border:0;background:none;font-size:15px;letter-spacing:.04em;color:var(--muted);position:relative;transition:color .25s}
+.tab::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--shu);transform:scaleX(0);transition:transform .35s var(--ease)}
+.tab:hover{color:var(--paper)}
+.tab[aria-selected=true]{color:var(--paper);font-weight:700}
+.tab[aria-selected=true]::after{transform:none}
+.menu-body{display:grid;gap:26px;margin-top:28px}
+.menu-banner{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);margin:0}
+.menu-banner img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:opacity .4s}
+.menu-banner img.is-fading{opacity:.15}
+.menu-banner figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 18px;background:linear-gradient(180deg,transparent,rgba(11,13,15,.94));font:700 28px/1.1 var(--display)}
+.menu-banner figcaption small{display:block;font:400 14px/1.45 var(--body);color:var(--soft);margin-top:6px}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);transition:background-color .3s}
+.item:first-child{padding-top:4px}
+.item .hd{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.item h3{font:700 17px/1.3 var(--display);flex:0 1 auto;min-width:0}
+.item .dots{display:none;flex:1;border-bottom:1px dotted rgba(236,231,223,.25);transform:translateY(-4px);min-width:12px}
+.item .price{font-size:18px;flex:none}
+.item p{grid-column:1;color:var(--muted);font-size:14px;line-height:1.5}
+.item .ctl{grid-column:2;grid-row:1/span 2;align-self:center}
+.item.in-cart h3{color:var(--shu-t)}
+.add{min-height:44px;min-width:44px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line-2);background:transparent;color:var(--paper);font-weight:700;font-size:13px;letter-spacing:.06em;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color .2s,border-color .2s,color .2s}
+.add:hover{background:var(--shu);border-color:var(--shu);color:#fff}
+.add svg{width:15px;height:15px}
+.add .lbl{display:none}
+.sig .add .lbl{display:inline}
+.step{display:inline-flex;align-items:center;background:var(--shu);color:#fff;border-radius:var(--r);font-weight:700;animation:pop .3s var(--ease)}
+.step button{width:38px;height:44px;border:0;background:none;color:inherit;font-size:20px;line-height:1;display:grid;place-items:center}
+.step output{min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+.menu-note{margin-top:18px;font-size:13px;color:var(--muted)}
+
+/* order bar */
+.order{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:0 12px calc(12px + env(safe-area-inset-bottom));transform:translateY(130%);transition:transform .45s var(--ease),visibility 0s .45s;pointer-events:none;visibility:hidden}
+.order.is-on{transform:none;visibility:visible;transition:transform .45s var(--ease),visibility 0s}
+.order-inner{max-width:620px;margin:0 auto;pointer-events:auto;background:rgba(20,24,28,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line-2);border-radius:10px;box-shadow:0 -10px 50px -10px rgba(0,0,0,.8);overflow:hidden}
+.order-list{max-height:0;overflow:auto;transition:max-height .4s var(--ease)}
+.order.is-open .order-list{max-height:46vh}
+.order-list ul{list-style:none;margin:0;padding:14px 16px 4px;display:grid;gap:10px}
+.order-list li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;font-size:14px}
+.order-list li .nm{font-weight:700}
+.order-list li .pr{color:var(--muted);font-variant-numeric:tabular-nums}
+.order-list .step{animation:none;transform:scale(.9)}
+.order-list .step button{width:34px;height:38px}
+.order-tools{display:flex;justify-content:space-between;padding:8px 16px 12px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.order-tools button{background:none;border:0;color:var(--muted);text-decoration:underline;padding:4px 0}
+.order-row{display:flex;gap:8px;padding:8px}
+.order-toggle{flex:none;display:grid;place-items:center;width:52px;border-radius:6px;border:0;background:rgba(236,231,223,.07);position:relative}
+.order-toggle svg{width:22px;height:22px;transition:transform .3s}
+.order.is-open .order-toggle svg{transform:rotate(180deg)}
+.order-count{position:absolute;top:5px;right:5px;min-width:19px;height:19px;padding:0 5px;border-radius:3px;background:var(--shu);color:#fff;font:700 11px/19px var(--body)}
+.order-count.bump{animation:pop .35s var(--ease)}
+.order-go{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 16px;border-radius:6px;background:var(--wa);color:#05230F;text-decoration:none;font-weight:700;font-size:clamp(14px,3.9vw,16px);line-height:1.2}
+.order-go:hover{background:#2EE574}
+.order-go .t{display:flex;flex-direction:column;min-width:0;white-space:nowrap}
+.order-go small{font-weight:500;font-size:13px;opacity:.85;font-variant-numeric:tabular-nums}
+.order-go svg{width:22px;height:22px;flex:none}
+
+/* como pedir */
+.steps{list-style:none;padding:0;margin:44px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:4px 18px;padding:26px 0;border-bottom:1px solid var(--line)}
+.steps .n{grid-row:1/span 2;font:800 40px/1 var(--display);color:var(--shu-t)}
+.steps h3{font-size:22px}
+.steps p{color:var(--soft);font-size:15px}
+.delivery{display:grid;gap:22px;margin-top:40px}
+.zone{border-radius:var(--r);padding:26px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.zone::before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(200,169,112,.25);box-shadow:0 0 0 22px rgba(200,169,112,.04),0 0 0 44px rgba(200,169,112,.03)}
+.zone h3{font-size:24px}
+.zone p{color:var(--soft);font-size:15px;margin-top:8px;max-width:46ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.tags li{padding:7px 12px;border-radius:2px;background:rgba(236,231,223,.07);font-size:14px}
+.tags li.out{background:none;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--muted)}
+.ifood{margin-top:24px;background:#EA1D2C;color:#fff;box-shadow:0 10px 30px -14px rgba(234,29,44,.7)}
+.ifood:hover{background:#FF2A3A;transform:translateY(-2px)}
+.promo{border-radius:var(--r);overflow:hidden;position:relative;min-height:300px;margin:0}
+.promo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.promo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,15,0) 30%,rgba(11,13,15,.9))}
+.promo figcaption{position:absolute;left:22px;right:22px;bottom:22px;z-index:1;font-size:15px;color:var(--soft)}
+.promo figcaption b{display:block;font:700 26px/1.15 var(--display);color:var(--paper);margin:8px 0 4px}
+.promo .stamp{display:inline-block;background:var(--shu);color:#fff;font:700 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;padding:7px 10px}
+
+/* avaliações */
+.reviews{display:grid;gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.rev{margin:0;padding:30px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.rev .stars{color:var(--gold);font-size:14px;letter-spacing:4px}
+.rev blockquote{margin:0;font:500 21px/1.45 var(--display)}
+.rev blockquote::before{content:"“";display:block;font:800 54px/.6 var(--display);color:var(--shu-t);margin-bottom:10px}
+.rev figcaption{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:auto}
+.rev figcaption b{color:var(--paper);font-weight:700}
+.g-score{display:flex;align-items:center;gap:16px;margin-top:30px;font-size:14px;color:var(--muted)}
+.g-score b{font:800 44px/1 var(--display);color:var(--paper)}
+.g-score .stars{color:var(--gold);letter-spacing:3px}
+
+/* localização */
+.loc{display:grid;gap:22px;margin-top:40px}
+.map{position:relative;border-radius:var(--r);overflow:hidden;min-height:280px;background:var(--card);border:1px solid var(--line);display:block;text-decoration:none}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:54%;top:46%;transform:translate(-50%,-100%);display:grid;justify-items:center;gap:10px;z-index:1}
+.pin-dot{width:20px;height:20px;background:var(--shu);border-radius:2px;box-shadow:0 0 0 8px rgba(200,55,43,.2),0 0 0 20px rgba(200,55,43,.08);animation:pulse 2.6s ease-in-out infinite}
+.pin-lbl{order:-1;background:var(--paper);color:var(--ink);padding:8px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+.map-note{position:absolute;left:16px;bottom:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);z-index:1}
+.info{border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:26px}
+.info h3{font-size:26px}
+.addr{font-style:normal;color:var(--soft);margin-top:8px}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 12px;font-size:13px;font-weight:700;background:rgba(236,231,223,.07);border-radius:2px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.status.open{background:rgba(37,211,102,.12);color:#7BEAA5}
+.status.open::before{background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.2)}
+.hours{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.hours th{text-align:left;font-weight:400;color:var(--muted);padding:10px 0;border-top:1px solid var(--line)}
+.hours td{text-align:right;padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hours tr.today th,.hours tr.today td{color:var(--shu-t);font-weight:700}
+.info .btns{display:grid;gap:10px;margin-top:22px}
+
+/* cta + footer */
+.cta-final{padding:110px 0;text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.cta-final::before{content:"月";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font:800 min(70vw,520px)/1 var(--display);color:rgba(236,231,223,.035);pointer-events:none}
+.cta-final .wrap{position:relative}
+.cta-final .moon{width:64px;height:64px;margin:0 auto 26px}
+.cta-final h2{font-size:clamp(38px,10vw,84px);font-weight:800}
+.cta-final p{color:var(--soft);margin:16px auto 0;max-width:40ch}
+.cta-final .btn{margin-top:32px}
+footer{border-top:1px solid var(--line);padding:44px 0 calc(40px + env(safe-area-inset-bottom));background:var(--bg-2)}
+.foot{display:grid;gap:26px}
+.social{display:flex;gap:10px;list-style:none;padding:0;margin:20px 0 0}
+.social a{width:44px;height:44px;border-radius:var(--r);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line-2);transition:background-color .2s,box-shadow .2s}
+.social a:hover{background:var(--shu);box-shadow:none}
+.social svg{width:19px;height:19px}
+.legal{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.fict{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.fict::before{content:"";width:6px;height:6px;border:1px solid var(--gold);transform:rotate(45deg);flex:none}
+.credit{font-size:12px;opacity:.6}
+.credit a{text-decoration:none}
+body.has-order footer{padding-bottom:120px}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(200,55,43,.14),0 0 0 28px rgba(200,55,43,.04)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes zoom{from{transform:scale(1.08)}}
+.hero-media img{animation:zoom 2.4s var(--ease) both}
+.hero-copy>*{animation:rise .9s var(--ease) both}
+.hero-copy>:nth-child(2){animation-delay:.1s}.hero-copy>:nth-child(3){animation-delay:.2s}.hero-copy>:nth-child(4){animation-delay:.3s}.hero-copy>:nth-child(5){animation-delay:.4s}
+
+@media (min-width:560px){
+  .ctas{grid-template-columns:auto auto;justify-content:start}
+  .hdr .btn .long{display:inline}.hdr .btn .short{display:none}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .info .btns{grid-template-columns:1fr 1fr}
+  .add .lbl{display:inline}
+  .item .dots{display:block}
+  .item .hd{flex-direction:row;align-items:baseline;gap:10px}
+  .item h3{font-size:18px}
+}
+@media (min-width:960px){
+  :root{--pad:40px}
+  section{padding:130px 0}
+  .nav{display:flex}
+  .hdr .wrap{height:76px}
+  .hero{min-height:calc(100vh - 76px);min-height:calc(100svh - 76px);display:flex;align-items:center;padding:80px 0}
+  .hero-media{position:absolute;inset:0}
+  .hero-media img{width:100%;height:100%;aspect-ratio:auto;object-position:70% 55%}
+  .hero-media::after{background:linear-gradient(90deg,var(--bg) 0%,rgba(11,13,15,.92) 30%,rgba(11,13,15,.25) 62%,rgba(11,13,15,.1) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
+  .hero-copy{margin-top:0;max-width:var(--max)}
+  .hero-copy>*{max-width:600px}
+  .hero h1{font-size:clamp(60px,6vw,84px)}
+  .hero .sub{font-size:19px}
+  .kanji{right:var(--pad);top:50%;transform:translateY(-50%);font-size:22px}
+  .kanji span{width:30px;height:30px;font-size:17px}
+  .eyebrow{letter-spacing:.28em}
+  .offer{left:auto;right:calc(var(--pad) + 70px);top:auto;bottom:64px;padding:16px 20px}
+  .offer b{font-size:28px}
+  .facts{max-width:540px}
+  .pillars ul{grid-template-columns:repeat(4,1fr);max-width:var(--max);padding:0 var(--pad)}
+  .pillars li{border-bottom:0;padding:28px 26px}
+  .pillars li:nth-child(odd){border-right:0}
+  .pillars li+li{border-left:1px solid var(--line)}
+  .pillars li:first-child{padding-left:0}
+  .grid-3{grid-template-columns:repeat(3,1fr);gap:36px}
+  .grid-3 .sig:nth-child(2){margin-top:56px}
+  .menu-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+  .menu-body{grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .menu-banner{position:sticky;top:110px}
+  .menu-banner img{aspect-ratio:4/4.4}
+  .menu-banner figcaption{font-size:38px;padding:70px 28px 26px}
+  .tabs{margin:44px 0 0;padding:0}
+  .tab:first-child{padding-left:0}.tab:first-child::after{left:0}
+  .steps{grid-template-columns:repeat(3,1fr);border-top:0;gap:36px}
+  .steps li{grid-template-columns:1fr;border-bottom:0;border-top:1px solid var(--line-2);padding:28px 0 0}
+  .steps .n{grid-row:auto;margin-bottom:14px}
+  .delivery{grid-template-columns:1.2fr 1fr}
+  .reviews{grid-template-columns:repeat(3,1fr);gap:40px;border-top:0}
+  .rev{border-bottom:0;border-top:1px solid var(--line-2);padding:30px 0 0}
+  .loc{grid-template-columns:1.35fr 1fr}
+  .map{min-height:100%}
+  .info{padding:34px}
+  .info .btns{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr auto;align-items:end}
+  .legal{text-align:right;align-items:flex-end}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-hanko" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="5" fill="#C8372B"/><rect x="4.5" y="4.5" width="31" height="31" rx="3" fill="none" stroke="#fff" stroke-opacity=".35"/><path fill="#ECE7DF" d="M23.5 10.5a10 10 0 1 0 6.2 16.7 8 8 0 1 1-6.2-16.7Z"/></symbol>
+</svg>
+
+<header class="hdr" id="topo">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Tsukimori Sushi, início">
+      <svg class="hanko" aria-hidden="true"><use href="#i-hanko"/></svg>
+      <span class="logo-t"><b>Tsukimori</b><small>Sushi · São Leopoldo</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#destaques">Favoritos</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#local">Onde estamos</a>
+    </nav>
+    <a class="btn btn-shu" data-wa="Olá, Tsukimori! Vim pelo site e quero fazer um pedido." href="https://wa.me/5551900000000" target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="long">Pedir no WhatsApp</span><span class="short">Pedir</span>
+    </a>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero" aria-labelledby="hero-t">
+    <div class="hero-media">
+      <img src="https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=1200&q=70"
+        srcset="https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=720&q=70 720w, https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=1200&q=70 1200w, https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=1920&q=70 1920w"
+        sizes="100vw" width="1200" height="800" fetchpriority="high" decoding="async"
+        alt="Hashi segurando um niguiri de salmão sobre fundo escuro">
+      <p class="kanji" aria-hidden="true"><i>月森寿司</i><span>月</span></p>
+      <p class="offer">Combinado da casa · 30 peças<b><small style="margin:0 4px 0 0">R$</small>99,90</b></p>
+    </div>
+    <div class="hero-copy wrap">
+      <span class="eyebrow"><span class="jp">寿司</span>Delivery · São Leopoldo/RS</span>
+      <h1 id="hero-t">Sushi feito na hora, <em>no ponto certo.</em></h1>
+      <p class="sub">Peixe fresco que chega toda manhã, arroz temperado na casa e um sushiman que corta cada peça só depois do teu pedido. Do balcão pra tua mesa em uns 45 minutos.</p>
+      <div class="ctas">
+        <a class="btn btn-shu" data-wa="Olá, Tsukimori! Vim pelo site e quero fazer um pedido." href="https://wa.me/5551900000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir no WhatsApp</a>
+        <a class="btn btn-line" href="#cardapio">Ver cardápio</a>
+      </div>
+      <ul class="facts" aria-label="Por que pedir aqui">
+        <li><strong>4,9 <span class="stars" aria-hidden="true">★</span></strong>de média</li>
+        <li><strong>~45 min</strong>entrega média</li>
+        <li><strong>Diário</strong>peixe fresco</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="pillars">
+    <ul>
+      <li><i aria-hidden="true">鮮</i><div><b>Salmão fresco, todo dia</b><span>Nada de congelado no balcão.</span></div></li>
+      <li><i aria-hidden="true">米</i><div><b>Arroz da casa</b><span>Grão japonês, vinagre temperado aqui.</span></div></li>
+      <li><i aria-hidden="true">手</i><div><b>Montado na hora</b><span>Cada peça é cortada após o pedido.</span></div></li>
+      <li><i aria-hidden="true">箱</i><div><b>Embalagem térmica</b><span>O hot roll chega crocante.</span></div></li>
+    </ul>
+  </div>
+
+  <section id="destaques" aria-labelledby="dest-t">
+    <div class="wrap">
+      <span class="eyebrow rv"><span class="jp">人気</span>Os favoritos</span>
+      <h2 class="h2 rv" id="dest-t">Três pedidos que fizeram a cidade <em>voltar.</em></h2>
+      <div class="grid-3">
+        <article class="sig rv">
+          <div class="sig-img">
+            <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=720&q=70" width="720" height="612" loading="lazy" decoding="async" alt="Barca de madeira com uramakis, hossomakis e niguiris variados">
+            <span class="sig-tag">Mais pedido</span>
+            <span class="sig-num" aria-hidden="true">01</span>
+          </div>
+          <div class="sig-body">
+            <h3><small>Combinado · 40 peças</small>Barca Tsukimori</h3>
+            <p>Niguiris, uramakis, hossomakis e sashimi de salmão e atum. Serve bem duas pessoas com fome.</p>
+            <div class="sig-foot"><span class="price"><small>R$</small>129,90</span><button class="add" type="button" data-add="barca" aria-label="Adicionar Barca Tsukimori ao pedido"><svg aria-hidden="true"><use href="#i-plus"/></svg><span class="lbl">Adicionar</span></button></div>
+          </div>
+        </article>
+        <article class="sig rv">
+          <div class="sig-img">
+            <img src="https://images.unsplash.com/photo-1607301405390-d831c242f59b?auto=format&fit=crop&w=720&q=70" width="720" height="612" loading="lazy" decoding="async" alt="Hot rolls empanados e dourados sobre tábua de madeira, com gengibre e hashis">
+            <span class="sig-tag">Crocante</span>
+            <span class="sig-num" aria-hidden="true">02</span>
+          </div>
+          <div class="sig-body">
+            <h3><small>Hot roll · 10 unidades</small>Hot Kazan</h3>
+            <p>Salmão e cream cheese empanados no panko, finalizados com tarê da casa e cebolinha.</p>
+            <div class="sig-foot"><span class="price"><small>R$</small>34,90</span><button class="add" type="button" data-add="hot-kazan" aria-label="Adicionar Hot Kazan ao pedido"><svg aria-hidden="true"><use href="#i-plus"/></svg><span class="lbl">Adicionar</span></button></div>
+          </div>
+        </article>
+        <article class="sig rv">
+          <div class="sig-img">
+            <img src="https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=720&q=70" width="720" height="612" loading="lazy" decoding="async" alt="Uramaki de salmão coberto com ovas laranjas, ao lado de hashis">
+            <span class="sig-tag">Assinatura</span>
+            <span class="sig-num" aria-hidden="true">03</span>
+          </div>
+          <div class="sig-body">
+            <h3><small>Uramaki · 8 unidades</small>Lua de Salmão</h3>
+            <p>Uramaki de salmão e pepino, coberto com lâmina de salmão maçaricado e ovas.</p>
+            <div class="sig-foot"><span class="price"><small>R$</small>42,90</span><button class="add" type="button" data-add="lua-salmao" aria-label="Adicionar Lua de Salmão ao pedido"><svg aria-hidden="true"><use href="#i-plus"/></svg><span class="lbl">Adicionar</span></button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="cardapio" aria-labelledby="menu-t">
+    <div class="wrap">
+      <div class="menu-head">
+        <div>
+          <span class="eyebrow rv"><span class="jp">品書き</span>Cardápio</span>
+          <h2 class="h2 rv" id="menu-t">Monta teu pedido<br>e manda no zap.</h2>
+        </div>
+        <p class="lead rv">Escolhe a categoria, toca no “+” e ajusta as quantidades. O pedido vai prontinho pro WhatsApp — sem app, sem cadastro, sem taxa escondida.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Categorias do cardápio" id="tabs"></div>
+      <div class="menu-body">
+        <figure class="menu-banner">
+          <img id="menu-img" src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=900&q=70" width="900" height="990" loading="lazy" decoding="async" alt="">
+          <figcaption id="menu-cap">Combinados</figcaption>
+        </figure>
+        <div>
+          <div id="panel" role="tabpanel" tabindex="0"><noscript><p>Ative o JavaScript para ver o cardápio, ou peça direto pelo WhatsApp (51) 90000-0000.</p></noscript></div>
+          <p class="menu-note">Shoyu, gengibre, wasabi e hashi acompanham todos os pedidos. Alguma alergia ou troca? É só escrever na mensagem.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="delivery" aria-labelledby="del-t">
+    <div class="wrap">
+      <span class="eyebrow rv"><span class="jp">出前</span>Delivery</span>
+      <h2 class="h2 rv" id="del-t">Do balcão pra tua casa<br>em três passos.</h2>
+      <ol class="steps">
+        <li class="rv"><span class="n" aria-hidden="true">一</span><h3>Escolhe</h3><p>Navega pelo cardápio e adiciona o que quiser. O total aparece na hora.</p></li>
+        <li class="rv"><span class="n" aria-hidden="true">二</span><h3>Manda no WhatsApp</h3><p>O pedido vai pronto na mensagem. A gente confirma endereço e pagamento: Pix, cartão ou dinheiro.</p></li>
+        <li class="rv"><span class="n" aria-hidden="true">三</span><h3>Recebe no ponto</h3><p>Frios separados dos quentes, embalagem térmica e entrega média de 45 minutos.</p></li>
+      </ol>
+      <div class="delivery">
+        <div class="zone rv">
+          <h3>Onde a gente entrega</h3>
+          <p>Taxa a partir de R$ 6,00. Pedidos acima de R$ 150 em São Leopoldo têm entrega grátis.</p>
+          <ul class="tags" aria-label="Bairros de São Leopoldo">
+            <li>Centro</li><li>Morro do Espelho</li><li>Cristo Rei</li><li>Fião</li><li>Rio Branco</li><li>Scharlau</li><li>São José</li><li>Padre Reus</li><li>Feitoria</li><li>Rio dos Sinos</li>
+          </ul>
+          <ul class="tags" aria-label="Cidades da região">
+            <li class="out">Novo Hamburgo (Sul)</li><li class="out">Sapucaia do Sul</li><li class="out">Esteio (consulte)</li>
+          </ul>
+          <a class="btn ifood" href="#">Também estamos no iFood</a>
+        </div>
+        <figure class="promo rv">
+          <img src="https://images.unsplash.com/photo-1562802378-063ec186a863?auto=format&fit=crop&w=900&q=70" width="900" height="700" loading="lazy" decoding="async" alt="Travessa com sashimis de salmão, uramakis e niguiris variados">
+          <figcaption><span class="stamp">Toda quarta</span><b>Quarta do Salmão</b>Combinados de salmão com 15% off pedindo pelo site.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="avaliacoes" aria-labelledby="rev-t" style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow rv"><span class="jp">声</span>Quem pede, volta</span>
+      <h2 class="h2 rv" id="rev-t">O que São Leopoldo<br>anda dizendo.</h2>
+      <div class="reviews">
+        <figure class="rev rv"><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>O hot roll chegou crocante mesmo depois de 40 minutos. Nunca tinha visto isso no delivery.</blockquote><figcaption><b>Juliana</b> · Morro do Espelho</figcaption></figure>
+        <figure class="rev rv"><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>A Barca virou tradição de sexta aqui em casa. Salmão fresquinho, dá pra sentir a diferença.</blockquote><figcaption><b>Rafael</b> · Centro</figcaption></figure>
+        <figure class="rev rv"><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>Pedi pelo WhatsApp, responderam em dois minutos e ainda mandaram shoyu extra. Atendimento impecável.</blockquote><figcaption><b>Bruna</b> · Cristo Rei</figcaption></figure>
+      </div>
+      <p class="g-score rv"><b>4,9</b><span><span class="stars" aria-hidden="true">★★★★★</span><br>640 avaliações</span></p>
+    </div>
+  </section>
+
+  <section id="local" aria-labelledby="loc-t" style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow rv"><span class="jp">店</span>Retirada no balcão</span>
+      <h2 class="h2 rv" id="loc-t">Prefere buscar?<br>O balcão é logo ali.</h2>
+      <div class="loc">
+        <a class="map rv" href="https://maps.google.com/?q=Centro,+S%C3%A3o+Leopoldo,+RS" target="_blank" rel="noopener" aria-label="Abrir localização no Google Maps">
+          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="rgba(236,231,223,.05)"/></pattern></defs>
+            <rect width="600" height="400" fill="url(#g)"/>
+            <path d="M-20 330C80 300 120 350 210 320S330 250 420 280 560 250 640 210" fill="none" stroke="rgba(120,160,190,.22)" stroke-width="26" stroke-linecap="round"/>
+            <g fill="none" stroke="rgba(236,231,223,.13)" stroke-width="8"><path d="M-10 140L620 90"/><path d="M200 -10L360 420"/><path d="M460 -10L420 420"/></g>
+            <g fill="none" stroke="rgba(236,231,223,.07)" stroke-width="4"><path d="M-10 230L620 170"/><path d="M90 -10L170 420"/><path d="M-10 60L620 20"/></g>
+            <circle cx="324" cy="184" r="70" fill="none" stroke="rgba(200,169,112,.18)" stroke-dasharray="3 6"/>
+          </svg>
+          <span class="pin"><span class="pin-lbl">Tsukimori · Centro</span><span class="pin-dot"></span></span>
+          <span class="map-note">Rio dos Sinos</span>
+        </a>
+        <div class="info rv">
+          <h3>Tsukimori Sushi</h3>
+          <address class="addr">Rua das Cerejeiras, 0000 – Centro<br>São Leopoldo/RS</address>
+          <p class="status" id="status" role="status">Ter–Dom · a partir das 18h</p>
+          <table class="hours">
+            <caption class="sr">Horário de funcionamento</caption>
+            <tbody>
+              <tr data-d="2"><th scope="row">Terça a quinta</th><td>18h – 23h</td></tr>
+              <tr data-d="5"><th scope="row">Sexta e sábado</th><td>18h – 23h30</td></tr>
+              <tr data-d="0"><th scope="row">Domingo</th><td>18h – 22h30</td></tr>
+              <tr data-d="1"><th scope="row">Segunda</th><td>Fechado</td></tr>
+            </tbody>
+          </table>
+          <div class="btns">
+            <a class="btn btn-line" href="https://maps.google.com/?q=Centro,+S%C3%A3o+Leopoldo,+RS" target="_blank" rel="noopener">Abrir no Google Maps</a>
+            <a class="btn btn-line" href="tel:+5551900000000">(51) 90000-0000</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-final" aria-labelledby="cta-t">
+    <div class="wrap">
+      <svg class="moon rv" aria-hidden="true"><use href="#i-hanko"/></svg>
+      <h2 class="rv" id="cta-t">Hoje é noite de sushi.</h2>
+      <p class="rv">O balcão abre de terça a domingo, a partir das 18h. Teu combinado sai fresquinho, do jeito que tem que ser.</p>
+      <a class="btn btn-shu rv" data-wa="Olá, Tsukimori! Vim pelo site e quero fazer um pedido." href="https://wa.me/5551900000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir no WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="logo" href="#topo" aria-label="Tsukimori Sushi, voltar ao topo">
+        <svg class="hanko" aria-hidden="true"><use href="#i-hanko"/></svg>
+        <span class="logo-t"><b>Tsukimori</b><small>Sushi · São Leopoldo</small></span>
+      </a>
+      <ul class="social" aria-label="Redes sociais">
+        <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a></li>
+        <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg></a></li>
+        <li><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3a7 7 0 0 1-3.9-1.2v6.2c0 3.9-4.2 6.3-7.5 4.4-3.4-1.9-3-7.3.9-8.4.6-.2 1.2-.2 1.8-.2v3.1c-.3 0-.6 0-.9.1-1.7.4-2 2.8-.4 3.6 1.4.8 3.2-.2 3.2-1.9V3h2.9Z"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>© 2026 Tsukimori Sushi · São Leopoldo/RS</span>
+      <span class="fict">Projeto conceitual de portfólio — empresa fictícia.</span>
+      <span class="credit">Site feito por <a href="../">Gabriel Machado</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="order" id="order" aria-live="polite">
+  <div class="order-inner">
+    <div class="order-list" id="order-list">
+      <ul id="order-items"></ul>
+      <div class="order-tools"><span id="order-total-line"></span><button type="button" id="order-clear">Limpar pedido</button></div>
+    </div>
+    <div class="order-row">
+      <button class="order-toggle" type="button" id="order-toggle" aria-expanded="false" aria-controls="order-list" aria-label="Ver itens do pedido">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m6 15 6-6 6 6"/></svg>
+        <span class="order-count" id="order-count">0</span>
+      </button>
+      <a class="order-go" id="order-go" href="https://wa.me/5551900000000" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-wa"/></svg>
+        <span class="t">Finalizar pedido no WhatsApp<small id="order-sum"></small></span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var d=document, WA='5551900000000', NOME='Tsukimori', U='https://images.unsplash.com/photo-', Q='?auto=format&fit=crop&w=900&q=70';
+  var brl=function(v){return 'R$ '+v.toFixed(2).replace('.',',')};
+  var wa=function(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)};
+  d.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa(a.dataset.wa)});
+
+  /* ===== Cardápio: edite aqui ===== */
+  var MENU=[
+    {cat:'Combinados',sub:'Seleção do sushiman, montada na hora',img:'1553621042-f6e147245754',alt:'Barca de madeira com sushis variados',items:[
+      ['comb-20','Combinado Tsuki · 20 peças','Niguiris, uramakis e hossomakis de salmão. Ideal pra um.',69.90],
+      ['comb-30','Combinado da Casa · 30 peças','Salmão, atum e kani, com 4 fatias de sashimi.',99.90],
+      ['barca','Barca Tsukimori · 40 peças','Niguiris, uramakis, hossomakis e sashimis variados.',129.90],
+      ['barca-60','Barca Lua Cheia · 60 peças','Pra dividir: inclui 10 hot rolls e 10 sashimis.',189.90],
+      ['comb-salmao','Só Salmão · 24 peças','Niguiri, uramaki, hossomaki e sashimi, tudo salmão.',89.90]]},
+    {cat:'Temakis',sub:'Cone de alga crocante, montado na hora',img:'1556906918-c3071bd11598',alt:'Mão segurando sushi enrolado em alga',items:[
+      ['tem-salmao','Temaki Salmão','Salmão em cubos, arroz e cebolinha.',32.90],
+      ['tem-sc','Temaki Salmão & Cream Cheese','O clássico: salmão, cream cheese e cebolinha.',35.90],
+      ['tem-hot','Temaki Hot','Empanado e frito, com salmão, cream cheese e tarê.',36.90],
+      ['tem-skin','Temaki Skin','Pele de salmão grelhada e crocante, com molho tarê.',27.90],
+      ['tem-kani','Temaki Kani','Kani, pepino, maionese japonesa e gergelim.',26.90]]},
+    {cat:'Hot rolls',sub:'Empanados no panko, crocantes até a tua mesa',img:'1607301405390-d831c242f59b',alt:'Hot rolls empanados sobre tábua de madeira',items:[
+      ['hot-kazan','Hot Kazan · 10 un.','Salmão e cream cheese no panko, tarê e cebolinha.',34.90],
+      ['hot-banana','Hot Banana · 10 un.','Banana, canela e leite condensado. O doce da casa.',27.90],
+      ['hot-kani','Hot Kani · 10 un.','Kani, cream cheese e cebolinha, com tarê.',29.90],
+      ['hot-skin','Hot Skin · 10 un.','Pele de salmão, cream cheese e molho agridoce.',28.90]]},
+    {cat:'Sushis & sashimis',sub:'Cortes limpos, peixe do dia',img:'1534482421-64566f976cfa',alt:'Tigela escura com sashimis variados e legumes',items:[
+      ['lua-salmao','Lua de Salmão · 8 un.','Uramaki coberto com salmão maçaricado e ovas.',42.90],
+      ['niguiri','Niguiri de salmão · 4 un.','Arroz temperado e lâmina generosa de salmão.',22.90],
+      ['sashimi','Sashimi de salmão · 10 fatias','Corte grosso, servido com shoyu e gengibre.',44.90],
+      ['joe','Joe de salmão · 6 un.','Enrolado em salmão, recheio de cream cheese e ovas.',32.90],
+      ['hossomaki','Hossomaki pepino · 8 un.','Leve e fresco, com gergelim tostado.',15.90]]},
+    {cat:'Quentes',sub:'Pra noite fria do Sul',img:'1602273660127-a0000560a4c1',alt:'Lámen, frango karaage e guiozas servidos em tigelas',items:[
+      ['lamen','Lámen Tonkotsu','Caldo de porco cozido 12h, chashu, ovo marinado e nori.',46.90],
+      ['guioza','Guioza · 6 un.','Pastelzinho de porco e legumes, selado na chapa.',24.90],
+      ['karaage','Karaage','Frango marinado no gengibre, crocante, com maionese de limão.',29.90],
+      ['yakisoba','Yakisoba da casa','Macarrão, legumes e mix de carnes no molho shoyu.',39.90]]},
+    {cat:'Bebidas & doces',sub:'Pra acompanhar e fechar a noite',img:'1611143669185-af224c5e3252',alt:'Mesa posta com sushis, molhos e bebidas vista de cima',items:[
+      ['refri','Refrigerante lata','Coca-Cola, Coca Zero ou Guaraná. 350ml.',6.90],
+      ['cha','Chá verde gelado','Feito na casa, levemente adoçado. 400ml.',8.90],
+      ['ramune','Ramune','Refrigerante japonês com bolinha de vidro. 200ml.',16.90],
+      ['mochi','Mochi · 2 un.','Massa de arroz com recheio de sorvete de matcha.',18.90],
+      ['harumaki','Harumaki doce · 4 un.','Rolinho crocante de chocolate com banana.',17.90]]}
+  ];
+  /* ================================= */
+
+  var byId={}; MENU.forEach(function(c){c.items.forEach(function(i){byId[i[0]]={id:i[0],name:i[1].split(' · ')[0],price:i[3]}})});
+  var cart=new Map(), cur=0;
+  var tabs=d.getElementById('tabs'), panel=d.getElementById('panel'), img=d.getElementById('menu-img'), cap=d.getElementById('menu-cap');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  MENU.forEach(function(c,i){
+    var b=d.createElement('button');
+    b.type='button';b.className='tab';b.setAttribute('role','tab');b.id='tab-'+i;b.textContent=c.cat;
+    b.setAttribute('aria-controls','panel');
+    b.onclick=function(){show(i,true)};
+    tabs.appendChild(b);
+  });
+  tabs.addEventListener('keydown',function(e){
+    var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!k)return;
+    e.preventDefault(); var n=(cur+k+MENU.length)%MENU.length; show(n,true); tabs.children[n].focus();
+  });
+
+  function ctl(id){
+    var q=cart.get(id)||0, it=byId[id];
+    return q? '<span class="step"><button type="button" data-dec="'+id+'" aria-label="Remover um '+it.name+'">−</button><output aria-label="Quantidade">'+q+'</output><button type="button" data-add="'+id+'" aria-label="Adicionar mais um '+it.name+'">+</button></span>'
+      : '<button class="add" type="button" data-add="'+id+'" aria-label="Adicionar '+it.name+' ao pedido"><svg aria-hidden="true"><use href="#i-plus"/></svg><span class="lbl">Adicionar</span></button>';
+  }
+  function show(i,user){
+    cur=i; var c=MENU[i];
+    [].forEach.call(tabs.children,function(b,j){b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+    panel.setAttribute('aria-labelledby','tab-'+i);
+    panel.innerHTML='<ul class="items">'+c.items.map(function(t){
+      return '<li class="item'+(cart.get(t[0])?' in-cart':'')+'"><div class="hd"><h3>'+t[1]+'</h3><span class="dots" aria-hidden="true"></span><span class="price"><small>R$</small>'+t[3].toFixed(2).replace('.',',')+'</span></div><p>'+t[2]+'</p><div class="ctl" data-ctl="'+t[0]+'">'+ctl(t[0])+'</div></li>';
+    }).join('')+'</ul>';
+    var src=U+c.img+Q;
+    if(img.getAttribute('src')!==src){
+      if(user&&!reduce){img.classList.add('is-fading');var n=new Image();n.onload=n.onerror=function(){img.src=src;img.classList.remove('is-fading')};n.src=src}
+      else img.src=src;
+    }
+    img.alt=c.alt; cap.innerHTML=c.cat+'<small>'+c.sub+'</small>';
+    if(user){var b=tabs.children[i];tabs.scrollTo({left:b.offsetLeft-tabs.offsetWidth/2+b.offsetWidth/2,behavior:reduce?'auto':'smooth'})}
+  }
+
+  var bar=d.getElementById('order'), list=d.getElementById('order-items'), count=d.getElementById('order-count'), sum=d.getElementById('order-sum'),
+      go=d.getElementById('order-go'), tog=d.getElementById('order-toggle'), totLine=d.getElementById('order-total-line');
+  function change(id,delta){
+    var q=(cart.get(id)||0)+delta;
+    if(q>0)cart.set(id,q);else cart.delete(id);
+    d.querySelectorAll('[data-ctl="'+id+'"]').forEach(function(el){el.innerHTML=ctl(id);el.parentNode.classList.toggle('in-cart',q>0)});
+    render(delta>0);
+  }
+  function render(bump){
+    var n=0,t=0,lines=[],html='';
+    cart.forEach(function(q,id){var it=byId[id];n+=q;t+=q*it.price;
+      lines.push(q+'x '+it.name+' — '+brl(q*it.price));
+      html+='<li><span class="nm">'+it.name+'</span><span class="pr">'+brl(q*it.price)+'</span><span class="step"><button type="button" data-dec="'+id+'" aria-label="Remover um '+it.name+'">−</button><output>'+q+'</output><button type="button" data-add="'+id+'" aria-label="Adicionar mais um '+it.name+'">+</button></span></li>';
+    });
+    list.innerHTML=html;
+    count.textContent=n; sum.textContent=n+(n>1?' itens':' item')+' · '+brl(t);
+    totLine.textContent='Total: '+brl(t);
+    go.setAttribute('aria-label','Finalizar pedido no WhatsApp, '+n+(n>1?' itens':' item')+', total '+brl(t));
+    if(bump){count.classList.remove('bump');void count.offsetWidth;count.classList.add('bump')}
+    go.href=wa('Olá, '+NOME+'! Quero fazer um pedido pelo site:\n\n'+lines.join('\n')+'\n\n*Total: '+brl(t)+'*\n\nNome:\nEndereço (rua, número, bairro):\nPagamento (Pix, cartão ou dinheiro):\nObservações:');
+    bar.classList.toggle('is-on',n>0); d.body.classList.toggle('has-order',n>0);
+    if(!n){bar.classList.remove('is-open');tog.setAttribute('aria-expanded','false')}
+  }
+  d.addEventListener('click',function(e){
+    var a=e.target.closest('[data-add]'), r=e.target.closest('[data-dec]');
+    if(a){change(a.dataset.add,1);var s=a.closest('.sig');if(s){var c=s.querySelector('[data-add]'),l=c.querySelector('.lbl');if(l){l.textContent='Adicionado ✓';setTimeout(function(){l.textContent='Adicionar'},1400)}}}
+    else if(r)change(r.dataset.dec,-1);
+  });
+  tog.onclick=function(){var o=bar.classList.toggle('is-open');tog.setAttribute('aria-expanded',o)};
+  d.getElementById('order-clear').onclick=function(){cart.clear();show(cur);render()};
+  show(0);
+
+  /* Aberto agora? (horário de Brasília). Fechamento em minutos por dia da semana (0=dom). */
+  try{
+    var FECHA=[1350,0,1380,1380,1380,1410,1410], ABRE=1080,
+        hm=function(m){return Math.floor(m/60)+'h'+(m%60?m%60:'')},
+        p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),
+        g=function(k){return p.find(function(x){return x.type===k}).value},
+        wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')), m=(+g('hour')%24)*60+(+g('minute')),
+        open=FECHA[wd]&&m>=ABRE&&m<FECHA[wd], st=d.getElementById('status');
+    st.textContent=open?'Aberto agora · fecha às '+hm(FECHA[wd])
+      :(FECHA[wd]&&m<ABRE)?'Fechado · abre hoje às 18h'
+      :(wd===0||wd===1)?'Fechado · abre terça às 18h':'Fechado · abre amanhã às 18h';
+    if(open)st.classList.add('open');
+    var row=wd===0?0:wd===1?1:wd>=5?5:2; d.querySelector('.hours tr[data-d="'+row+'"]').classList.add('today');
+  }catch(e){}
+
+  /* header + reveal */
+  var hdr=d.querySelector('.hdr');
+  addEventListener('scroll',function(){hdr.classList.toggle('is-scrolled',scrollY>8)},{passive:true});
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0});
+    d.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  }else d.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>

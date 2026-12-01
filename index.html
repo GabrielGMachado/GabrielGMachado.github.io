@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gabriel Machado · Sites para restaurantes, lancherias e cafés do RS</title>
+<meta name="description" content="Sites rápidos, bonitos no celular e com pedido pelo WhatsApp para restaurantes, lancherias, pizzarias e cafés do Rio Grande do Sul.">
+<meta name="theme-color" content="#0B0C0D">
+<meta property="og:title" content="Gabriel Machado · Sites para food service no RS">
+<meta property="og:description" content="Sites rápidos, bonitos no celular e com pedido pelo WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0C0D;
+    --bg-2: #101214;
+    --surface: #15181B;
+    --surface-2: #1B1F23;
+    --line: rgba(236, 237, 232, .08);
+    --line-2: rgba(236, 237, 232, .14);
+    --text: #ECEDE8;
+    --muted: #8E959B;
+    --soft: #B9BEC2;
+    --wa: #25D366;
+    --wa-ink: #062B15;
+    --radius: 22px;
+    --gutter: clamp(16px, 4vw, 48px);
+    --max: 1240px;
+    --display: "Archivo", "Helvetica Neue", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--display);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [hidden] { display: none !important; }
+
+  .mono { font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* ---------- Botões ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 52px; padding: 0 24px;
+    border-radius: 999px; border: 1px solid transparent;
+    font: 600 15.5px/1 var(--display);
+    text-decoration: none; white-space: nowrap;
+    transition: transform .25s var(--ease), background-color .25s, border-color .25s, box-shadow .25s;
+  }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-wa { background: var(--wa); color: var(--wa-ink); box-shadow: 0 10px 30px -12px rgba(37, 211, 102, .6); }
+  .btn-wa:hover { box-shadow: 0 16px 40px -12px rgba(37, 211, 102, .75); }
+  .btn-light { background: var(--text); color: var(--bg); }
+  .btn-ghost { border-color: var(--line-2); color: var(--text); background: rgba(255,255,255,.02); }
+  .btn-ghost:hover { border-color: rgba(236,237,232,.32); background: rgba(255,255,255,.05); }
+  .btn-sm { height: 42px; padding: 0 18px; font-size: 14px; }
+
+  /* ---------- Topo ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    background: rgba(11, 12, 13, .72);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s;
+  }
+  .topbar.scrolled { border-bottom-color: var(--line); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+  .mark {
+    width: 36px; height: 36px; border-radius: 10px; flex: none;
+    display: grid; place-items: center;
+    background: var(--text); color: var(--bg);
+    font: 800 14px/1 var(--display); font-stretch: 125%; letter-spacing: -.02em;
+  }
+  .brand-name { font-weight: 600; font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-name small { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; line-height: 1.2; }
+  .topnav { display: flex; align-items: center; gap: 28px; }
+  .topnav a.link { color: var(--soft); text-decoration: none; font-size: 14.5px; transition: color .2s; }
+  .topnav a.link:hover { color: var(--text); }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; padding: clamp(56px, 9vw, 120px) 0 clamp(48px, 7vw, 88px); isolation: isolate; }
+  .hero::before {
+    content: ""; position: absolute; inset: -70px 0 0; z-index: -1;
+    background:
+      radial-gradient(60% 55% at 78% 8%, rgba(255, 120, 60, .13), transparent 70%),
+      radial-gradient(45% 45% at 12% 30%, rgba(120, 200, 190, .07), transparent 70%);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: -70px 0 0; z-index: -1;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(70% 60% at 50% 20%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 20%, #000 20%, transparent 75%);
+    opacity: .55;
+  }
+  .status {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 14px 7px 10px; border-radius: 999px;
+    border: 1px solid var(--line-2); background: rgba(255,255,255,.03);
+    color: var(--soft);
+  }
+  .status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wa); box-shadow: 0 0 0 0 rgba(37,211,102,.6); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(37,211,102,0); } }
+
+  .hero h1 {
+    margin: 28px 0 0;
+    font-size: clamp(42px, 7.4vw, 104px);
+    font-weight: 750; font-stretch: 112%;
+    line-height: .96; letter-spacing: -.035em;
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+  .hero h1 .soft { color: var(--muted); font-weight: 300; font-stretch: 100%; }
+  .hero-foot {
+    margin-top: clamp(32px, 4vw, 52px);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px 48px; align-items: end;
+  }
+  .lead { margin: 0; max-width: 34em; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; color: var(--soft); }
+  .lead strong { color: var(--text); font-weight: 600; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .chips li {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line);
+    font-size: 14px; color: var(--soft);
+  }
+  .chips svg { width: 16px; height: 16px; color: var(--text); }
+
+  /* Faixa de tipos */
+  .ticker { border-block: 1px solid var(--line); overflow: hidden; padding: 18px 0; background: var(--bg-2); }
+  .ticker-track { display: flex; width: max-content; animation: ticker 38s linear infinite; }
+  .ticker-track span {
+    display: inline-flex; align-items: center; gap: 28px; padding-right: 28px;
+    font-size: clamp(18px, 2vw, 24px); font-weight: 600; font-stretch: 118%; letter-spacing: -.01em; color: var(--muted); white-space: nowrap;
+  }
+  .ticker-track i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-2); display: inline-block; }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+
+  /* ---------- Seções ---------- */
+  section { scroll-margin-top: 80px; }
+  .section { padding: clamp(72px, 10vw, 136px) 0; }
+  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px 48px; flex-wrap: wrap; margin-bottom: clamp(36px, 5vw, 64px); }
+  .eyebrow { color: var(--muted); display: flex; align-items: center; gap: 12px; }
+  .eyebrow::before { content: ""; width: 26px; height: 1px; background: currentColor; }
+  .section h2 {
+    margin: 14px 0 0;
+    font-size: clamp(32px, 4.6vw, 60px);
+    font-weight: 700; font-stretch: 110%;
+    line-height: 1.02; letter-spacing: -.03em;
+    max-width: 16ch; text-wrap: balance;
+  }
+  .section-head p { margin: 0; max-width: 30em; color: var(--muted); }
+
+  /* ---------- Vitrine ---------- */
+  .showcase { display: grid; gap: clamp(20px, 3vw, 32px); }
+  .project {
+    --cor: #888;
+    position: relative; isolation: isolate;
+    display: grid; grid-template-columns: minmax(260px, 330px) minmax(0, 1fr); gap: 24px;
+    padding: clamp(24px, 3vw, 40px);
+    border-radius: calc(var(--radius) + 8px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    transition: border-color .4s, transform .5s var(--ease);
+  }
+  .project::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      radial-gradient(55% 75% at 72% 60%, color-mix(in srgb, var(--cor) 26%, transparent), transparent 70%),
+      linear-gradient(180deg, rgba(255,255,255,.015), transparent);
+    opacity: .75; transition: opacity .5s;
+  }
+  .project:hover { border-color: color-mix(in srgb, var(--cor) 45%, transparent); }
+  .project:hover::before { opacity: 1; }
+  .project:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(260px, 330px); }
+  .project:nth-child(even) .meta { order: 2; }
+
+  .meta { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: 8px 0; }
+  .num { font: 500 13px/1 var(--mono); color: var(--muted); letter-spacing: .1em; }
+  .meta h3 {
+    margin: 18px 0 0;
+    font-size: clamp(28px, 3vw, 40px); font-weight: 700; font-stretch: 112%;
+    line-height: 1.02; letter-spacing: -.03em;
+  }
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 16px;
+    padding: 6px 12px 6px 10px; border-radius: 999px;
+    border: 1px solid var(--line-2); background: rgba(0,0,0,.2);
+    font: 500 12px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft);
+  }
+  .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cor); box-shadow: 0 0 12px var(--cor); flex: none; }
+  .meta-desc { margin: 16px 0 0; color: var(--muted); font-size: 15.5px; }
+  .ver {
+    display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+    font-weight: 600; font-size: 15.5px; text-decoration: none;
+    padding: 12px 18px; border-radius: 999px; background: var(--text); color: var(--bg);
+    transition: gap .3s var(--ease), background-color .3s;
+  }
+  .ver svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+  .project:hover .ver svg { transform: translate(2px, -2px); }
+  /* link "esticado": o cartão inteiro é clicável */
+  .ver::after { content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit; }
+  .ver:focus-visible { outline-offset: 4px; }
+
+  /* Palco com os aparelhos */
+  .stage { position: relative; min-width: 0; padding: 4px 9% 40px 0; }
+
+  .screen { position: relative; overflow: hidden; background: #0d0d0d; }
+  .screen img.poster, .screen iframe { position: absolute; top: 0; left: 0; }
+  .screen img.poster { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .screen iframe {
+    border: 0; transform-origin: 0 0; pointer-events: none;
+    background: #111; opacity: 0; transition: opacity .6s ease;
+  }
+  .screen iframe.ready { opacity: 1; }
+  .screen .placeholder {
+    position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 16px;
+    background:
+      radial-gradient(80% 60% at 50% 40%, color-mix(in srgb, var(--cor) 30%, transparent), transparent 70%),
+      #121416;
+    color: var(--soft);
+  }
+  .phone .placeholder { font-size: 11px; padding: 8px; }
+  .placeholder b { display: block; font-size: 1.1em; overflow-wrap: anywhere; color: var(--text); font-stretch: 112%; }
+  .placeholder span { font-family: var(--mono); font-size: .72em; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .screen .shimmer {
+    position: absolute; inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.05) 50%, transparent 70%) #141618;
+    background-size: 250% 100%; animation: shimmer 1.6s linear infinite;
+  }
+  @keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+
+  /* Notebook */
+  .laptop { position: relative; transition: transform .7s var(--ease); }
+  .laptop-lid {
+    padding: 2.2% 2.2% 0; border-radius: 16px 16px 0 0;
+    background: linear-gradient(180deg, #2a2d31, #1c1e21);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), 0 40px 80px -30px rgba(0,0,0,.8);
+  }
+  .browser { border-radius: 8px 8px 0 0; overflow: hidden; background: #0d0d0d; }
+  .browser-bar {
+    display: flex; align-items: center; gap: 12px;
+    height: 30px; padding: 0 12px; background: #202326; border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+  .browser-bar .dots { display: flex; gap: 6px; }
+  .browser-bar .dots i { width: 9px; height: 9px; border-radius: 50%; background: #3a3e43; display: block; }
+  .browser-bar .url {
+    flex: 1; max-width: 340px; margin: 0 auto; height: 18px; border-radius: 6px; background: #15171a;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font: 500 10.5px/1 var(--mono); color: #7c8389; letter-spacing: .02em; white-space: nowrap; overflow: hidden;
+  }
+  .browser-bar .url svg { width: 9px; height: 9px; }
+  .laptop .screen { aspect-ratio: 1280 / 800; }
+  .laptop-base {
+    position: relative; height: 14px; margin: 0 -6%;
+    background: linear-gradient(180deg, #3a3e43 0%, #24272a 55%, #151719 100%);
+    border-radius: 2px 2px 14px 14px;
+  }
+  .laptop-base::before {
+    content: ""; position: absolute; left: 50%; top: 0; width: 16%; height: 6px; transform: translateX(-50%);
+    background: #1a1c1f; border-radius: 0 0 8px 8px;
+  }
+
+  /* Celular */
+  .phone {
+    position: absolute; right: 0; bottom: 0; width: 23%; min-width: 150px;
+    padding: 3.2%; border-radius: 15% / 7%;
+    background: linear-gradient(145deg, #34383d, #16181b);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 40px 70px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(0,0,0,.6);
+    transition: transform .7s var(--ease);
+  }
+
+  .phone .screen { aspect-ratio: 390 / 844; border-radius: 11% / 5.2%; }
+  .phone .island {
+    position: absolute; z-index: 3; top: 5.2%; left: 50%; transform: translateX(-50%);
+    width: 30%; height: 2.4%; border-radius: 999px; background: #050505;
+  }
+  @media (hover: hover) {
+    .project:hover .laptop { transform: translateY(-6px); }
+    .project:hover .phone { transform: translateY(-14px) rotate(-1.5deg); }
+  }
+  .hint {
+    position: absolute; bottom: 4px; left: 0; color: var(--muted);
+    opacity: 0; transition: opacity .4s; display: flex; align-items: center; gap: 8px;
+  }
+
+  .project:hover .hint { opacity: .9; }
+
+  /* ---------- Como funciona ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .step {
+    position: relative; padding: 32px 28px 30px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 14px; min-height: 260px;
+  }
+  .step-n {
+    font-size: 64px; font-weight: 800; font-stretch: 125%; line-height: 1; letter-spacing: -.04em;
+    color: transparent; -webkit-text-stroke: 1px rgba(236,237,232,.28);
+  }
+  .step h3 { margin: auto 0 0; font-size: 23px; font-weight: 650; font-stretch: 108%; letter-spacing: -.02em; line-height: 1.15; }
+  .step p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .step .pill { position: absolute; top: 30px; right: 26px; padding: 5px 10px; border-radius: 999px; background: rgba(37,211,102,.12); color: #6EE7A0; }
+
+  /* ---------- O que vem ---------- */
+  .features { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; }
+  .feature {
+    grid-column: span 4; padding: 28px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--line);
+    display: grid; grid-template-columns: 48px 1fr; gap: 6px 18px; align-content: start;
+  }
+  .feature:nth-child(4), .feature:nth-child(5) { grid-column: span 6; }
+  .feature .ic {
+    grid-row: span 2; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+    background: var(--surface-2); border: 1px solid var(--line-2);
+  }
+  .feature .ic svg { width: 22px; height: 22px; }
+  .feature h3 { margin: 2px 0 0; font-size: 18.5px; font-weight: 650; letter-spacing: -.01em; line-height: 1.25; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+
+  /* ---------- Contato ---------- */
+  .cta {
+    position: relative; overflow: hidden; isolation: isolate;
+    border-radius: calc(var(--radius) + 10px); padding: clamp(40px, 7vw, 88px) clamp(24px, 6vw, 80px);
+    background: var(--text); color: var(--bg);
+  }
+  .cta::after {
+    content: ""; position: absolute; right: -10%; top: -40%; width: 60%; aspect-ratio: 1; z-index: -1;
+    background: radial-gradient(closest-side, rgba(37,211,102,.25), transparent);
+  }
+  .cta h2 { color: var(--bg); max-width: 14ch; margin: 0; }
+  .cta p { color: #4a4f54; max-width: 32em; margin: 20px 0 32px; font-size: 18px; }
+  .cta .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cta .btn-ghost { color: var(--bg); border-color: rgba(11,12,13,.2); background: transparent; }
+  .cta .btn-ghost:hover { border-color: rgba(11,12,13,.45); background: rgba(11,12,13,.04); }
+
+  /* ---------- Rodapé ---------- */
+  footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; align-items: center; }
+  footer a { color: var(--soft); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+  .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+
+  /* ---------- Revelação ---------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  .hero .reveal:nth-child(2) { transition-delay: .08s; }
+  .hero .reveal:nth-child(3) { transition-delay: .16s; }
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width: 1100px) {
+    .project, .project:nth-child(even) { grid-template-columns: minmax(230px, 280px) minmax(0, 1fr); }
+    .project:nth-child(even) .meta { order: 0; }
+    .project:nth-child(even) .stage { padding: 4px 9% 40px 0; }
+    .project:nth-child(even) .phone { left: auto; right: 0; }
+    .project:nth-child(even) .hint { right: auto; left: 0; }
+  }
+  @media (max-width: 899px) {
+    body { font-size: 16px; }
+    .topnav a.link, .desk-only { display: none; }
+    .hero-foot { grid-template-columns: 1fr; }
+    .ticker { padding: 14px 0; }
+
+    .project, .project:nth-child(even) {
+      grid-template-columns: 132px minmax(0, 1fr); gap: 20px; padding: 18px; align-items: center;
+      border-radius: var(--radius);
+    }
+    .project .meta, .project:nth-child(even) .meta { order: 2; gap: 18px; padding: 0; }
+    .stage, .project:nth-child(even) .stage { padding: 0; order: 1; }
+    .laptop, .hint { display: none; }
+    .phone, .project:nth-child(even) .phone { position: relative; inset: auto; width: 100%; min-width: 0; padding: 7px; border-radius: 24px; }
+    .phone .screen { border-radius: 18px; }
+    .phone .island { top: 13px; height: 7px; }
+    .meta h3 { font-size: 24px; margin-top: 10px; }
+    .tag { margin-top: 12px; font-size: 10.5px; padding: 5px 10px 5px 8px; }
+    .meta-desc { display: none; }
+    .ver { padding: 10px 14px; font-size: 14px; }
+    .project::before { background: radial-gradient(70% 70% at 20% 50%, color-mix(in srgb, var(--cor) 24%, transparent), transparent 70%); }
+
+    .steps { grid-template-columns: 1fr; }
+    .step { min-height: 0; }
+    .step h3 { margin-top: 6px; }
+    .step-n { font-size: 48px; }
+    .features { grid-template-columns: 1fr; }
+    .feature, .feature:nth-child(4), .feature:nth-child(5) { grid-column: auto; padding: 22px; }
+  }
+  @media (max-width: 420px) {
+    .hero-actions .btn { flex: 1 1 100%; justify-content: center; }
+    .cta .actions .btn { flex: 1 1 100%; justify-content: center; }
+    .topbar .btn-sm span { display: none; }
+    .topbar .btn-sm { width: 42px; padding: 0; justify-content: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topo">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Início">
+      <span class="mark" aria-hidden="true" data-iniciais>GM</span>
+      <span class="brand-name"><span data-nome>Gabriel Machado</span><small>Web design · RS</small></span>
+    </a>
+    <nav class="topnav" aria-label="Navegação principal">
+      <a class="link" href="#exemplos">Exemplos</a>
+      <a class="link" href="#como-funciona">Como funciona</a>
+      <a class="link" href="#o-que-vem">O que vem no site</a>
+      <a class="btn btn-wa btn-sm" data-whatsapp hidden aria-label="Conversar no WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div class="status mono reveal"><span class="dot" aria-hidden="true"></span>Agenda aberta<span class="desk-only">&nbsp;para novos projetos</span>&nbsp;no RS</div>
+      <h1 class="reveal">Sites que dão&nbsp;fome.<br> <span class="soft">E pedidos no WhatsApp.</span></h1>
+      <div class="hero-foot reveal">
+        <div>
+          <p class="lead">Sou <strong data-nome>Gabriel Machado</strong> e crio sites para <strong>restaurantes, lancherias e cafés do Rio Grande do Sul</strong> — rápidos, lindos no celular e com o cliente pedindo direto no seu WhatsApp.</p>
+          <ul class="chips" aria-label="Destaques">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-phone"/></svg>Feito para o celular</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-bolt"/></svg>Abre rápido</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-search"/></svg>Aparece no Google</li>
+          </ul>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#exemplos">Ver exemplos
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <a class="btn btn-wa" data-whatsapp hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+  <section class="section" id="exemplos" aria-labelledby="t-exemplos">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow mono">Exemplos</div>
+          <h2 id="t-exemplos">Veja como o seu negócio pode ficar.</h2>
+        </div>
+        <p>Cada exemplo abaixo é um site de verdade, funcionando. Abra no celular, navegue pelo cardápio, faça um pedido de teste.</p>
+      </div>
+      <div class="showcase" id="vitrine"></div>
+    </div>
+  </section>
+
+  <section class="section" id="como-funciona" aria-labelledby="t-como" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow mono">Como funciona</div>
+          <h2 id="t-como">Simples, do primeiro papo ao site no ar.</h2>
+        </div>
+        <p>Você não precisa entender nada de internet. Eu cuido de tudo e você aprova cada etapa.</p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-n" aria-hidden="true">01</span>
+          <h3>A gente conversa</h3>
+          <p>Uma conversa rápida pelo WhatsApp ou telefone para entender seu negócio, seu cardápio e o jeito da sua marca.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-n" aria-hidden="true">02</span>
+          <span class="pill mono">Grátis</span>
+          <h3>Prévia no Figma</h3>
+          <p>Você recebe o visual do seu site pronto para ver no celular, antes de fechar qualquer coisa. Ajustamos até ficar do seu jeito.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-n" aria-hidden="true">03</span>
+          <h3>Site no ar</h3>
+          <p>Aprovou? Eu desenvolvo, publico e entrego com o link pronto para colocar no Instagram, no Google e na fachada.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="o-que-vem" aria-labelledby="t-vem" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow mono">O que vem no site</div>
+          <h2 id="t-vem">Tudo o que o seu cliente procura antes de pedir.</h2>
+        </div>
+      </div>
+      <ul class="features">
+        <li class="feature reveal">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><use href="#i-phone"/></svg></span>
+          <h3>Perfeito no celular</h3>
+          <p>Pensado primeiro para a tela do celular, onde estão quase todos os seus clientes.</p>
+        </li>
+        <li class="feature reveal">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><use href="#i-search"/></svg></span>
+          <h3>Encontrado no Google</h3>
+          <p>Estruturado para aparecer quando procuram por comida na sua cidade, com endereço e horário.</p>
+        </li>
+        <li class="feature reveal">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <h3>Pedido pelo WhatsApp</h3>
+          <p>O cliente monta o pedido no site e ele chega pronto no seu WhatsApp. Sem taxa por pedido.</p>
+        </li>
+        <li class="feature reveal">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><use href="#i-menu"/></svg></span>
+          <h3>Cardápio fácil de atualizar</h3>
+          <p>Mudou o preço ou entrou um prato novo? A atualização é simples e rápida, sem dor de cabeça.</p>
+        </li>
+        <li class="feature reveal">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+          <h3>Rápido de verdade</h3>
+          <p>Abre em instantes até no 4G fraco. Cliente com fome não espera página carregando.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="contato" aria-labelledby="t-contato" style="padding-top:0" data-contato-secao hidden>
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2 id="t-contato">Bora deixar seu negócio com essa cara?</h2>
+        <p>Me chama e eu preparo uma prévia gratuita do site do seu negócio, sem compromisso.</p>
+        <div class="actions">
+          <a class="btn btn-wa" data-whatsapp hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Conversar no WhatsApp</a>
+          <a class="btn btn-ghost" data-email hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-mail"/></svg><span data-email-texto>E-mail</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="ano"></span> <span data-nome>Gabriel Machado</span> · Os exemplos são projetos conceituais com empresas fictícias.</div>
+    <div class="foot-links">
+      <a data-whatsapp hidden>WhatsApp</a>
+      <a data-email hidden>E-mail</a>
+      <a href="#topo">Voltar ao topo ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Ícones -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-wa"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.95 1.35-.5.05-.98.23-3.3-.69-2.79-1.1-4.55-3.97-4.69-4.15-.14-.18-1.12-1.49-1.12-2.85s.71-2.02.97-2.3c.25-.27.55-.34.73-.34l.53.01c.17 0 .4-.06.62.48.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.14.44.12.6-.07.16-.18.69-.8.87-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.88.9.27.13.46.2.52.32.07.11.07.66-.17 1.33Z"/></g>
+    <g id="i-phone"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></g>
+    <g id="i-bolt"><path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12l1-8Z" stroke-linejoin="round"/></g>
+    <g id="i-search"><circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8" stroke-linecap="round"/></g>
+    <g id="i-chat"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.44L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12Z" stroke-linejoin="round"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-linecap="round" stroke-width="2.4"/></g>
+    <g id="i-menu"><path d="M5 3.5h11.5a2 2 0 0 1 2 2v15l-3-1.5-3 1.5-3-1.5-3 1.5V5.5" stroke-linejoin="round"/><path d="M8.5 8.5h6.5M8.5 12h6.5M8.5 15.5h4" stroke-linecap="round"/></g>
+    <g id="i-mail"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" stroke-linejoin="round"/></g>
+    <g id="i-arrow"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-lock"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>
+  </defs>
+</svg>
+
+<script>
+/* ==========================================================
+   CONFIGURAÇÃO — edite aqui
+   whatsapp: só números com DDD (ex.: '51999998888'). Vazio = botão some.
+   email: vazio = botão some.
+   ========================================================== */
+const CONTATO = { nome: 'Gabriel Machado', whatsapp: '', email: '' };
+
+const MENSAGEM_WHATSAPP = 'Olá! Vi seu portfólio e quero saber mais sobre um site para o meu negócio.';
+
+/* Exemplos da vitrine. `pasta` = nome da pasta ao lado deste arquivo (./pasta/index.html).
+   `cor` = cor de destaque do exemplo (usada no brilho do cartão). */
+const EXEMPLOS = [
+  { pasta: 'hamburgueria', nome: 'Brasa Burger', tipo: 'Hamburgueria', cidade: 'Novo Hamburgo/RS', cor: '#FF5A1F',
+    desc: 'Hambúrguer artesanal na brasa, com cardápio e carrinho que fecha o pedido no WhatsApp.' },
+  { pasta: 'pizzaria',     nome: 'Fornasa',          tipo: 'Pizzaria a lenha',  cidade: 'Flores da Cunha/RS', cor: '#D4462C',
+    desc: 'Pizza a lenha da Serra, com cardápio, pizza meio a meio e pedido direto no WhatsApp.' },
+  { pasta: 'sushi',        nome: 'Tsukimori Sushi',  tipo: 'Sushi delivery',    cidade: 'São Leopoldo/RS',    cor: '#DA4A3C',
+    desc: 'Combinados, temakis e hot rolls num visual escuro e elegante que valoriza cada peça.' },
+  { pasta: 'confeitaria',  nome: 'Hortênsia & Açúcar', tipo: 'Confeitaria e café', cidade: 'Canela/RS',     cor: '#E7A9A3',
+    desc: 'Bolos e doces com um montador de bolo por encomenda que já calcula o preço e chama no WhatsApp.' },
+];
+
+/* ========================================================== */
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduzMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const desktopMQ = matchMedia('(min-width: 900px)');
+
+  /* ---------- Contato ---------- */
+  const nome = (CONTATO.nome || '').trim();
+  $$('[data-nome]').forEach((el) => { el.textContent = nome; });
+  const iniciais = nome.split(/\s+/).filter(Boolean).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
+  $$('[data-iniciais]').forEach((el) => { el.textContent = iniciais || 'GM'; });
+
+  let wa = String(CONTATO.whatsapp || '').replace(/\D/g, '');
+  if (wa && !wa.startsWith('55')) wa = '55' + wa;
+  const email = String(CONTATO.email || '').trim();
+
+  if (wa) {
+    const url = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(MENSAGEM_WHATSAPP);
+    $$('[data-whatsapp]').forEach((a) => { a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; });
+  } else {
+    $$('[data-whatsapp]').forEach((a) => a.remove());
+  }
+  if (email) {
+    $$('[data-email]').forEach((a) => { a.href = 'mailto:' + email; a.hidden = false; });
+    $$('[data-email-texto]').forEach((el) => { el.textContent = email; });
+  } else {
+    $$('[data-email]').forEach((a) => a.remove());
+  }
+  $('[data-contato-secao]').hidden = !(wa || email);
+
+  $('#ano').textContent = new Date().getFullYear();
+
+  /* ---------- Faixa de tipos ---------- */
+  const tipos = ['Restaurantes', 'Lancherias', 'Cafés', 'Hamburguerias', 'Pizzarias', 'Sushi', 'Confeitarias', 'Padarias', 'Food trucks'];
+  const linha = tipos.map((t) => esc(t) + ' <i></i>').join(' ');
+  $('#ticker').innerHTML = '<span>' + linha + '</span><span>' + linha + '</span>';
+
+  /* ---------- Vitrine ---------- */
+  const seta = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-arrow"/></svg>';
+  const tela = (ex, w, h) =>
+    '<div class="screen" data-w="' + w + '" data-h="' + h + '">' +
+      '<div class="shimmer"></div>' +
+      '<img class="poster" alt="" loading="lazy" decoding="async" src="./' + esc(ex.pasta) + '/prints/' + (w > 600 ? 'desktop' : 'mobile') + '.jpg" onerror="this.remove()">' +
+    '</div>';
+
+  $('#vitrine').innerHTML = EXEMPLOS.map((ex, i) => {
+    const href = './' + encodeURIComponent(ex.pasta) + '/';
+    return (
+      '<article class="project reveal" style="--cor:' + esc(ex.cor) + '" data-pasta="' + esc(ex.pasta) + '">' +
+        '<div class="meta">' +
+          '<div>' +
+            '<div class="num">' + String(i + 1).padStart(2, '0') + ' / ' + String(EXEMPLOS.length).padStart(2, '0') + '</div>' +
+            '<h3>' + esc(ex.nome) + '</h3>' +
+            '<div class="tag">' + esc(ex.tipo) + ' · ' + esc(ex.cidade) + '</div>' +
+            (ex.desc ? '<p class="meta-desc">' + esc(ex.desc) + '</p>' : '') +
+          '</div>' +
+          '<a class="ver" href="' + href + '" target="_blank" rel="noopener">Ver site completo' + seta +
+            '<span class="sr-only"> de ' + esc(ex.nome) + ' (abre em nova aba)</span></a>' +
+        '</div>' +
+        '<div class="stage" aria-hidden="true">' +
+          '<div class="laptop">' +
+            '<div class="laptop-lid"><div class="browser">' +
+              '<div class="browser-bar"><div class="dots"><i></i><i></i><i></i></div>' +
+                '<div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-lock"/></svg>' + esc(ex.nome) + '</div></div>' +
+              tela(ex, 1280, 800) +
+            '</div></div>' +
+            '<div class="laptop-base"></div>' +
+          '</div>' +
+          '<div class="phone"><span class="island"></span>' + tela(ex, 390, 844) + '</div>' +
+          '<div class="hint mono">Passe o mouse para rolar</div>' +
+        '</div>' +
+      '</article>'
+    );
+  }).join('');
+
+  // Escala de cada tela conforme o tamanho real do quadro
+  const escalar = (screen) => {
+    const f = screen.querySelector('iframe');
+    if (!f) return;
+    const w = +screen.dataset.w;
+    f.style.transform = 'scale(' + (screen.clientWidth / w) + ')';
+  };
+  const ro = new ResizeObserver((entradas) => entradas.forEach((e) => escalar(e.target)));
+
+  // Verifica se a pasta do exemplo já existe (evita mostrar uma página 404)
+  const existe = {};
+  const checarPasta = (pasta) => existe[pasta] || (existe[pasta] = fetch('./' + pasta + '/', { method: 'HEAD', cache: 'no-store' })
+    .then((r) => r.ok).catch(() => true)); // file:// ou erro de rede: tenta mesmo assim
+
+  const emBreve = (screen, ex) => {
+    screen.querySelector('.shimmer')?.remove();
+    if (screen.querySelector('.placeholder, img.poster')) return;
+    screen.insertAdjacentHTML('beforeend', '<div class="placeholder"><div><b>' + esc(ex.nome) + '</b><span>Prévia em breve</span></div></div>');
+  };
+
+  const carregarTela = (screen, ex) => {
+    if (screen.dataset.carregado || screen.offsetParent === null) return; // só telas visíveis no layout atual
+    screen.dataset.carregado = '1';
+    checarPasta(ex.pasta).then((ok) => {
+      if (!ok) return emBreve(screen, ex);
+      const w = +screen.dataset.w, h = +screen.dataset.h;
+      const f = document.createElement('iframe');
+      f.width = w; f.height = h;
+      f.style.width = w + 'px'; f.style.height = h + 'px';
+      f.loading = 'lazy';
+      f.tabIndex = -1;
+      f.title = 'Prévia de ' + ex.nome;
+      f.setAttribute('aria-hidden', 'true');
+      f.setAttribute('scrolling', 'no');
+      f.addEventListener('load', () => {
+        f.classList.add('ready');
+        setTimeout(() => screen.querySelector('.shimmer')?.remove(), 700);
+      }, { once: true });
+      f.src = './' + encodeURIComponent(ex.pasta) + '/';
+      screen.appendChild(f);
+      escalar(screen);
+      ro.observe(screen);
+    });
+  };
+
+  const cartoes = $$('.project');
+  const carregarCartao = (card) => {
+    const ex = EXEMPLOS[cartoes.indexOf(card)];
+    $$('.screen', card).forEach((s) => carregarTela(s, ex));
+  };
+  const visiveis = new Set();
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (e.isIntersecting) { visiveis.add(e.target); carregarCartao(e.target); }
+      else visiveis.delete(e.target);
+    });
+  }, { rootMargin: '500px 0px' });
+  cartoes.forEach((c) => io.observe(c));
+  // Mudou de celular para desktop (ou vice-versa): carrega as telas que passaram a aparecer
+  desktopMQ.addEventListener('change', () => visiveis.forEach(carregarCartao));
+
+  // Rolagem suave da prévia ao passar o mouse
+  const rolar = (f, destino) => {
+    let win;
+    try { win = f.contentWindow; win.document; } catch (e) { return; }
+    cancelAnimationFrame(f._raf);
+    const doc = win.document.scrollingElement || win.document.documentElement;
+    const max = doc.scrollHeight - win.innerHeight;
+    const alvo = destino === 'fim' ? Math.max(0, Math.min(max, 2600)) : 0;
+    const inicio = doc.scrollTop;
+    const dist = alvo - inicio;
+    if (!dist) return;
+    const vel = destino === 'fim' ? 0.55 : 3.5; // px por ms (desce devagar, volta rápido)
+    const dur = Math.abs(dist) / vel;
+    const t0 = performance.now();
+    const passo = (t) => {
+      const p = Math.min(1, (t - t0) / dur);
+      const e = destino === 'fim' ? p * (2 - p) * 0.5 + p * 0.5 : 1 - Math.pow(1 - p, 3);
+      win.scrollTo(0, inicio + dist * e);
+      if (p < 1) f._raf = requestAnimationFrame(passo);
+    };
+    f._raf = requestAnimationFrame(passo);
+  };
+  if (!reduzMovimento && matchMedia('(hover: hover)').matches) {
+    cartoes.forEach((card) => {
+      card.addEventListener('mouseenter', () => $$('iframe.ready', card).forEach((f) => rolar(f, 'fim')));
+      card.addEventListener('mouseleave', () => $$('iframe', card).forEach((f) => rolar(f, 'topo')));
+    });
+  }
+
+  /* ---------- Topo e animações de entrada ---------- */
+  const topbar = $('.topbar');
+  const aoRolar = () => topbar.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', aoRolar, { passive: true });
+  aoRolar();
+
+  const revelar = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); revelar.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  $$('.reveal').forEach((el) => revelar.observe(el));
+})();
+</script>
+</body>
+</html>

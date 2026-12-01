@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brasa Burger · Hamburgueria artesanal em Novo Hamburgo/RS</title>
+<meta name="description" content="Hambúrguer artesanal na brasa em Novo Hamburgo/RS. Blend 180g, pão brioche da casa e delivery em NH e região. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#14110F">
+<script>document.documentElement.classList.add('js')</script>
+<meta property="og:title" content="Brasa Burger · Hamburgueria artesanal">
+<meta property="og:description" content="Burger de brasa, do jeito gaúcho. Delivery em Novo Hamburgo e região.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=70">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" fetchpriority="high"
+  imagesrcset="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=640&q=70 640w, https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=960&q=70 960w, https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=70 1400w"
+  imagesizes="(min-width: 960px) 50vw, 100vw">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#14110F; --bg-2:#1C1814; --card:#221D18; --line:rgba(246,235,221,.1);
+  --cream:#F6EBDD; --muted:#B8A894; --ember:#FF5A1F; --ember-2:#FF8A3D; --gold:#FFC56B;
+  --wa:#25D366; --ink:#14110F;
+  --r:22px; --r-sm:14px; --pad:20px; --max:1200px;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--cream);font:400 16px/1.6 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.02;letter-spacing:-.03em;margin:0}
+p{margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--cream);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:600}
+.skip:focus{top:12px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ember-2)}
+.eyebrow::before{content:"";width:18px;height:2px;background:currentColor;border-radius:2px}
+.h2{font-size:clamp(34px,8.5vw,60px);margin-top:12px}
+.lead{color:var(--muted);margin-top:14px;max-width:52ch}
+section{padding:84px 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;border:0;font:600 16px/1 var(--body);text-decoration:none;transition:transform .25s var(--ease),background-color .25s,box-shadow .25s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--ember);color:#1A0A03;box-shadow:0 10px 30px -10px rgba(255,90,31,.7)}
+.btn-wa:hover{background:var(--ember-2);transform:translateY(-2px)}
+.btn-ghost{background:rgba(246,235,221,.06);color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(246,235,221,.22)}
+.btn-ghost:hover{background:rgba(246,235,221,.12)}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(20,17,15,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr.is-scrolled{border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:800 24px/1 var(--display);letter-spacing:-.04em;margin-right:auto}
+.logo svg{width:26px;height:26px}
+.logo small{font:600 10px/1.1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-left:2px;padding-left:9px;border-left:1px solid var(--line)}
+.nav{display:none;gap:4px}
+.nav a{text-decoration:none;font-weight:500;font-size:15px;color:var(--muted);padding:8px 12px;border-radius:999px;transition:color .2s,background-color .2s}
+.nav a:hover{color:var(--cream);background:rgba(246,235,221,.06)}
+.hdr .btn{min-height:42px;padding:0 16px;font-size:14px}
+.hdr .btn .long{display:none}
+
+/* hero */
+.hero{padding:0 0 40px;position:relative}
+.hero-media{position:relative;margin:0 auto;max-width:var(--max)}
+.hero-media img{width:100%;aspect-ratio:390/360;object-fit:cover;object-position:50% 40%}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,15,0) 45%,rgba(20,17,15,.75) 78%,var(--bg) 100%)}
+.badge-price{position:absolute;right:16px;top:16px;z-index:2;background:var(--cream);color:var(--ink);border-radius:18px;padding:10px 14px;font:600 11px/1.2 var(--body);text-transform:uppercase;letter-spacing:.08em;transform:rotate(4deg);box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.badge-price b{display:block;font:800 22px/1 var(--display);letter-spacing:-.02em;text-transform:none;color:var(--ember);margin-top:3px}
+.hero-copy{position:relative;z-index:2;margin-top:-84px}
+.hero h1{font-size:clamp(46px,13vw,96px)}
+.hero h1 em{font-style:normal;color:var(--ember);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.11em;background:var(--ember);opacity:.35;border-radius:4px;transform-origin:left;animation:underline 1s .5s var(--ease) both}
+.hero .sub{color:#D9CBB9;font-size:17px;margin-top:16px;max-width:44ch}
+.ctas{display:grid;gap:12px;margin-top:26px}
+.trust{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:22px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.trust li{display:flex;align-items:center;gap:6px}
+.trust li+li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--ember);margin-right:8px}
+.trust strong{color:var(--cream);font-weight:600}
+.stars{color:var(--gold);letter-spacing:1px}
+
+/* marquee */
+.ticker{border-block:1px solid var(--line);background:var(--bg-2);overflow:hidden;padding:16px 0}
+.ticker-track{display:flex;width:max-content;animation:marquee 32s linear infinite}
+.ticker span{font:800 22px/1 var(--display);letter-spacing:-.02em;white-space:nowrap;padding-right:28px;display:flex;align-items:center;gap:28px;color:#E9DBC8}
+.ticker span::after{content:"";width:10px;height:10px;background:var(--ember);border-radius:50%;box-shadow:0 0 14px var(--ember)}
+
+/* destaques */
+.grid-3{display:grid;gap:18px;margin-top:36px}
+.sig{background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .35s var(--ease),border-color .35s}
+.sig:hover{transform:translateY(-4px);border-color:rgba(255,90,31,.45)}
+.sig-img{position:relative;overflow:hidden}
+.sig-img img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s var(--ease)}
+.sig:hover .sig-img img{transform:scale(1.05)}
+.sig-tag{position:absolute;left:14px;top:14px;background:rgba(20,17,15,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:6px 11px;border-radius:999px;font:600 12px/1 var(--body);color:var(--gold)}
+.sig-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.sig h3{font-size:28px}
+.sig p{color:var(--muted);font-size:15px}
+.sig-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px}
+.price{font:800 26px/1 var(--display);letter-spacing:-.02em}
+.price small{font:500 14px var(--body);color:var(--muted);margin-right:3px}
+
+/* cardápio */
+.menu{background:var(--bg-2);border-block:1px solid var(--line);position:relative}
+.menu-head{display:flex;flex-direction:column;gap:6px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:28px calc(var(--pad)*-1) 0;padding:4px var(--pad) 8px;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(246,235,221,.18);background:transparent;font-weight:600;font-size:15px;color:var(--muted);transition:background-color .25s,color .25s,border-color .25s}
+.chip:hover{color:var(--cream);border-color:rgba(246,235,221,.4)}
+.chip[aria-selected=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.menu-body{display:grid;gap:22px;margin-top:22px}
+.menu-banner{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card)}
+.menu-banner img{width:100%;aspect-ratio:16/8;object-fit:cover;transition:opacity .35s}
+.menu-banner img.is-fading{opacity:.2}
+.menu-banner figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(180deg,transparent,rgba(20,17,15,.92));font:800 30px/1 var(--display);letter-spacing:-.03em}
+.menu-banner figcaption small{display:block;font:500 14px/1.4 var(--body);letter-spacing:0;color:#D9CBB9;margin-top:6px}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:16px;border-radius:var(--r-sm);background:var(--card);border:1px solid var(--line);transition:border-color .3s}
+.item.in-cart{border-color:rgba(255,90,31,.55)}
+.item h3{font:700 18px/1.2 var(--display);letter-spacing:-.01em}
+.item p{grid-column:1;color:var(--muted);font-size:14px;line-height:1.5}
+.item .price{grid-column:1;font-size:19px;margin-top:2px}
+.item .ctl{grid-column:2;grid-row:1/span 3;align-self:center}
+.add{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,90,31,.14);color:var(--ember-2);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;transition:background-color .2s,color .2s,transform .2s}
+.add:hover{background:var(--ember);color:#1A0A03}
+.add svg{width:16px;height:16px}
+.step{display:inline-flex;align-items:center;background:var(--ember);color:#1A0A03;border-radius:999px;font-weight:700;animation:pop .3s var(--ease)}
+.step button{width:40px;height:44px;border:0;background:none;color:inherit;font-size:20px;line-height:1;display:grid;place-items:center}
+.step output{min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+.menu-note{margin-top:14px;font-size:13px;color:var(--muted)}
+
+/* order bar */
+.order{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:0 12px calc(12px + env(safe-area-inset-bottom));transform:translateY(130%);transition:transform .45s var(--ease),visibility 0s .45s;pointer-events:none;visibility:hidden}
+.order.is-on{transform:none;visibility:visible;transition:transform .45s var(--ease),visibility 0s}
+.order-inner{max-width:640px;margin:0 auto;pointer-events:auto;background:rgba(34,29,24,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(246,235,221,.14);border-radius:24px;box-shadow:0 -10px 50px -10px rgba(0,0,0,.7);overflow:hidden}
+.order-list{max-height:0;overflow:auto;transition:max-height .4s var(--ease)}
+.order.is-open .order-list{max-height:46vh}
+.order-list ul{list-style:none;margin:0;padding:14px 16px 4px;display:grid;gap:10px}
+.order-list li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;font-size:14px}
+.order-list li .nm{font-weight:600}
+.order-list li .pr{color:var(--muted);font-variant-numeric:tabular-nums}
+.order-list .step{animation:none;transform:scale(.9)}
+.order-list .step button{width:34px;height:38px}
+.order-tools{display:flex;justify-content:space-between;padding:8px 16px 12px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.order-tools button{background:none;border:0;color:var(--muted);text-decoration:underline;padding:4px 0}
+.order-row{display:flex;gap:8px;padding:8px}
+.order-toggle{flex:none;display:grid;place-items:center;width:52px;border-radius:18px;border:0;background:rgba(246,235,221,.08);position:relative}
+.order-toggle svg{width:22px;height:22px;transition:transform .3s}
+.order.is-open .order-toggle svg{transform:rotate(180deg)}
+.order-count{position:absolute;top:5px;right:5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--ember);color:#1A0A03;font:700 11px/19px var(--body)}
+.order-count.bump{animation:pop .35s var(--ease)}
+.order-go{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 16px;border-radius:18px;background:var(--wa);color:#05230F;text-decoration:none;font-weight:700;font-size:clamp(14px,3.9vw,16px);line-height:1.2}
+.order-go:hover{background:#2EE574}
+.order-go .t{display:flex;flex-direction:column;min-width:0;white-space:nowrap}
+.order-go small{font-weight:600;font-size:13px;opacity:.8;font-variant-numeric:tabular-nums}
+.order-go svg{width:22px;height:22px;flex:none}
+
+/* como funciona */
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:22px 22px 22px 84px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:20px;top:20px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,var(--ember),#C2360A);font:800 22px/1 var(--display);color:#fff}
+.steps h3{font-size:22px}
+.steps p{color:var(--muted);font-size:15px;margin-top:6px}
+.delivery{display:grid;gap:18px;margin-top:18px}
+.zone{border-radius:var(--r);padding:24px;background:radial-gradient(120% 120% at 100% 0%,rgba(255,90,31,.22),transparent 55%),var(--card);border:1px solid var(--line)}
+.zone h3{font-size:24px}
+.zone p{color:var(--muted);font-size:15px;margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.tags li{padding:8px 13px;border-radius:999px;background:rgba(246,235,221,.07);font-size:14px;font-weight:500}
+.tags li.out{background:none;box-shadow:inset 0 0 0 1px rgba(246,235,221,.18);color:var(--muted)}
+.ifood{margin-top:20px;background:#EA1D2C;color:#fff;box-shadow:0 10px 30px -12px rgba(234,29,44,.7)}
+.ifood:hover{background:#FF2A3A;transform:translateY(-2px)}
+.combo-pic{border-radius:var(--r);overflow:hidden;position:relative;min-height:240px}
+.combo-pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.combo-pic p{position:absolute;left:16px;bottom:16px;right:16px;background:rgba(20,17,15,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:14px 16px;border-radius:16px;font-size:14px;color:#D9CBB9}
+.combo-pic p strong{display:block;font:800 20px/1.1 var(--display);color:var(--cream);margin-bottom:2px}
+
+/* avaliações */
+.reviews{display:grid;gap:14px;margin-top:36px}
+.rev{margin:0;padding:24px;border-radius:var(--r);background:var(--cream);color:var(--ink);position:relative;display:flex;flex-direction:column;gap:14px}
+.rev:nth-child(2){background:var(--ember);color:#1A0A03}
+.rev .stars{color:#C2360A;font-size:18px}
+.rev:nth-child(2) .stars{color:#1A0A03}
+.rev blockquote{margin:0;font:700 21px/1.25 var(--display);letter-spacing:-.015em}
+.rev figcaption{font-size:14px;font-weight:500;opacity:.75;margin-top:auto}
+.g-score{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:10px 16px 10px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--muted)}
+.g-score b{font:800 22px/1 var(--display);color:var(--cream);background:rgba(255,197,107,.12);padding:8px 10px;border-radius:999px}
+
+/* localização */
+.loc{display:grid;gap:18px;margin-top:36px}
+.map{position:relative;border-radius:var(--r);overflow:hidden;min-height:240px;background:
+  linear-gradient(90deg,rgba(246,235,221,.05) 1px,transparent 1px) 0 0/34px 34px,
+  linear-gradient(rgba(246,235,221,.05) 1px,transparent 1px) 0 0/34px 34px,
+  radial-gradient(60% 60% at 55% 50%,rgba(255,90,31,.25),transparent 70%),var(--card);border:1px solid var(--line);display:grid;place-items:center;text-decoration:none}
+.map::before,.map::after{content:"";position:absolute;background:rgba(246,235,221,.13)}
+.map::before{left:-10%;right:-10%;top:58%;height:12px;transform:rotate(-12deg)}
+.map::after{top:-10%;bottom:-10%;left:38%;width:9px;transform:rotate(18deg)}
+.pin{position:relative;z-index:1;display:grid;justify-items:center;gap:12px}
+.pin-dot{width:58px;height:58px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ember);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,90,31,.18),0 0 0 22px rgba(255,90,31,.08);animation:float 3s ease-in-out infinite}
+.pin-dot i{width:18px;height:18px;border-radius:50%;background:var(--bg)}
+.pin-lbl{background:var(--bg);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;border:1px solid var(--line)}
+.info{border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:24px}
+.info h3{font-size:24px}
+.addr{font-style:normal;color:#D9CBB9;margin-top:8px}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(246,235,221,.07)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.status.open{background:rgba(37,211,102,.12);color:#7BEAA5}
+.status.open::before{background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.2)}
+.hours{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.hours th{text-align:left;font-weight:500;color:var(--muted);padding:9px 0;border-top:1px solid var(--line)}
+.hours td{text-align:right;padding:9px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hours tr.today th,.hours tr.today td{color:var(--ember-2);font-weight:600}
+.info .btns{display:grid;gap:10px;margin-top:22px}
+
+/* footer */
+.cta-final{padding:90px 0;text-align:center;background:radial-gradient(70% 90% at 50% 100%,rgba(255,90,31,.28),transparent 70%)}
+.cta-final h2{font-size:clamp(40px,11vw,92px)}
+.cta-final p{color:var(--muted);margin:14px auto 0;max-width:40ch}
+.cta-final .btn{margin-top:28px}
+footer{border-top:1px solid var(--line);padding:40px 0 calc(40px + env(safe-area-inset-bottom))}
+.foot{display:grid;gap:22px}
+.social{display:flex;gap:10px;list-style:none;padding:0;margin:0}
+.social a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(246,235,221,.06);transition:background-color .2s,color .2s}
+.social a:hover{background:var(--ember);color:#1A0A03}
+.social svg{width:20px;height:20px}
+.legal{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.credit{font-size:12px;opacity:.55}
+.credit a{text-decoration:none}
+body.has-order footer{padding-bottom:120px}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes underline{from{transform:scaleX(0)}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes float{50%{transform:rotate(-45deg) translate(3px,-3px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.hero-copy>*{animation:rise .8s var(--ease) both}
+.hero-copy>:nth-child(2){animation-delay:.08s}.hero-copy>:nth-child(3){animation-delay:.16s}.hero-copy>:nth-child(4){animation-delay:.24s}.hero-copy>:nth-child(5){animation-delay:.32s}
+
+@media (min-width:560px){
+  .ctas{grid-template-columns:auto auto;justify-content:start}
+  .hdr .btn .long{display:inline}.hdr .btn .short{display:none}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .reviews{grid-template-columns:repeat(2,1fr)}
+  .info .btns{grid-template-columns:1fr 1fr}
+}
+@media (min-width:960px){
+  :root{--pad:40px}
+  section{padding:120px 0}
+  .nav{display:flex}
+  .hdr .wrap{height:76px}
+  .hero{padding:48px 0 80px}
+  .hero-in{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .hero-media{order:2;margin:0}
+  .hero-media img{aspect-ratio:5/5.4;border-radius:32px}
+  .hero-media::after{display:none}
+  .hero-media::before{content:"";position:absolute;inset:8% -6% -6% 8%;background:radial-gradient(closest-side,rgba(255,90,31,.45),transparent);filter:blur(30px);z-index:-1}
+  .badge-price{right:auto;left:-28px;top:auto;bottom:48px;padding:14px 18px;transform:rotate(-5deg)}
+  .badge-price b{font-size:30px}
+  .hero-copy{margin:0;padding:0}
+  .hero-copy.wrap{padding:0}
+  .hero h1{font-size:clamp(64px,6.2vw,88px)}
+  .hero .sub{font-size:19px}
+  .grid-3{grid-template-columns:repeat(3,1fr);gap:22px}
+  .menu-body{grid-template-columns:.85fr 1.15fr;gap:32px;align-items:start}
+  .menu-banner{position:sticky;top:100px}
+  .menu-banner img{aspect-ratio:4/4.6}
+  .menu-banner figcaption{font-size:40px;padding:60px 26px 24px}
+  .chips{margin:36px 0 0;padding:4px 0 8px}
+  .items{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .steps li{padding:84px 26px 28px}
+  .delivery{grid-template-columns:1.2fr 1fr}
+  .reviews{grid-template-columns:repeat(3,1fr)}
+  .rev:nth-child(2){transform:translateY(24px)}
+  .loc{grid-template-columns:1.3fr 1fr}
+  .map{min-height:100%}
+  .info .btns{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr auto;align-items:end}
+  .legal{text-align:right}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none}
+  .ticker-track{flex-wrap:wrap;width:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<header class="hdr" id="topo">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Brasa Burger, início">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#FF5A1F" d="M16 2c1.5 5-3.5 7.3-3.5 11.8 0 1.8 1 3.2 2.3 3.9-.4-2.4 1-4.4 2.9-5.8-.3 3.2 3.8 4.6 3.8 8.3A5.7 5.7 0 0 1 16 26a7.5 7.5 0 0 1-7.5-7.5C8.5 11 16 8.7 16 2Z"/><rect x="5" y="27" width="22" height="3" rx="1.5" fill="#F6EBDD"/></svg>
+      Brasa<small>Burger<br>NH · RS</small>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#destaques">Destaques</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#local">Onde estamos</a>
+    </nav>
+    <a class="btn btn-wa" data-wa="Olá, Brasa Burger! Vim pelo site e quero fazer um pedido." href="https://wa.me/5551999990000" target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="long">Pedir no WhatsApp</span><span class="short">Pedir</span>
+    </a>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero" aria-labelledby="hero-t">
+    <div class="hero-in">
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=960&q=70"
+          srcset="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=640&q=70 640w, https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=960&q=70 960w, https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=70 1400w"
+          sizes="(min-width: 960px) 50vw, 100vw" width="960" height="886" fetchpriority="high" decoding="async"
+          alt="Hambúrguer artesanal com dois blends, cheddar derretido, picles, cebola roxa e alface em pão brioche">
+        <p class="badge-price">Brasa Clássico <b>R$ 32,90</b></p>
+      </div>
+      <div class="hero-copy wrap">
+        <span class="eyebrow">Artesanal · Novo Hamburgo/RS</span>
+        <h1 id="hero-t" style="margin-top:14px">Burger de brasa, do jeito <em>gaúcho.</em></h1>
+        <p class="sub">Blend de 180g moído na casa, pão brioche fresquinho e fogo de verdade. Da nossa chapa direto pra tua mesa — quentinho, em uns 40 minutos.</p>
+        <div class="ctas">
+          <a class="btn btn-wa" data-wa="Olá, Brasa Burger! Vim pelo site e quero fazer um pedido." href="https://wa.me/5551999990000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir no WhatsApp</a>
+          <a class="btn btn-ghost" href="#cardapio">Ver cardápio</a>
+        </div>
+        <ul class="trust" aria-label="Por que confiar">
+          <li><span class="stars" aria-hidden="true">★</span><strong>4,8</strong>&nbsp;de média</li>
+          <li><strong>1.200</strong>&nbsp;avaliações</li>
+          <li>Delivery em NH e região</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Blend 180g moído na casa</span><span>Pão brioche artesanal</span><span>Queijo colonial da Serra</span><span>Fogo de verdade</span>
+      <span>Blend 180g moído na casa</span><span>Pão brioche artesanal</span><span>Queijo colonial da Serra</span><span>Fogo de verdade</span>
+    </div>
+  </div>
+
+  <section id="destaques" aria-labelledby="dest-t">
+    <div class="wrap">
+      <span class="eyebrow rv">Os queridinhos da casa</span>
+      <h2 class="h2 rv" id="dest-t">Três burgers que<br>fizeram nosso nome.</h2>
+      <div class="grid-3">
+        <article class="sig rv">
+          <div class="sig-img">
+            <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=720&q=70" width="720" height="540" loading="lazy" decoding="async" alt="Hambúrguer duplo com bacon crocante, cheddar e molho em pão com gergelim">
+            <span class="sig-tag">Mais pedido</span>
+          </div>
+          <div class="sig-body">
+            <h3>Duplo Bacon</h3>
+            <p>Dois blends de 120g, cheddar inglês derretido, bacon defumado crocante e maionese de alho assado.</p>
+            <div class="sig-foot"><span class="price"><small>R$</small>42,90</span><button class="add" type="button" data-add="duplo-bacon" aria-label="Adicionar Duplo Bacon ao pedido"><svg aria-hidden="true"><use href="#i-plus"/></svg>Adicionar</button></div>
+          </div>
+        </article>
+        <article class="sig rv">
+          <div class="sig-img">
+            <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=720&q=70" width="720" height="540" loading="lazy" decoding="async" alt="Hambúrguer duplo com queijo derretido e cebola caramelizada em pão com gergelim">
+            <span class="sig-tag">Assinatura</span>
+          </div>
+          <div class="sig-body">
+            <h3>Colonial</h3>
+            <p>Blend 180g, queijo colonial da Serra gaúcha, cebola caramelizada na cerveja artesanal e picles da casa.</p>
+            <div class="sig-foot"><span class="price"><small>R$</small>39,90</span><button class="add" type="button" data-add="colonial" aria-label="Adicionar Colonial ao pedido"><svg aria-hidden="true"><use href="#i-plus"/></svg>Adicionar</button></div>
+          </div>
+        </article>
+        <article class="sig rv">
+          <div class="sig-img">
+            <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=720&q=70" width="720" height="540" loading="lazy" decoding="async" alt="Sanduíche de frango empanado crocante com salada de repolho, molho e cebolinha">
+            <span class="sig-tag">Novidade</span>
+          </div>
+          <div class="sig-body">
+            <h3>Chicken Crocante</h3>
+            <p>Sobrecoxa empanada no panko, coleslaw cremoso, molho barbecue defumado e um toque de pimenta.</p>
+            <div class="sig-foot"><span class="price"><small>R$</small>34,90</span><button class="add" type="button" data-add="chicken" aria-label="Adicionar Chicken Crocante ao pedido"><svg aria-hidden="true"><use href="#i-plus"/></svg>Adicionar</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="cardapio" aria-labelledby="menu-t">
+    <div class="wrap">
+      <div class="menu-head">
+        <span class="eyebrow rv">Cardápio completo</span>
+        <h2 class="h2 rv" id="menu-t">Monta teu pedido<br>e manda no zap.</h2>
+        <p class="lead rv">Toca em “Adicionar”, ajusta as quantidades e finaliza direto no WhatsApp. Sem app, sem cadastro, sem taxa escondida.</p>
+      </div>
+      <div class="chips" role="tablist" aria-label="Categorias do cardápio" id="chips"></div>
+      <div class="menu-body">
+        <figure class="menu-banner" style="margin:0">
+          <img id="menu-img" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=70" width="800" height="400" loading="lazy" decoding="async" alt="">
+          <figcaption id="menu-cap">Burgers</figcaption>
+        </figure>
+        <div>
+          <div id="panel" role="tabpanel" tabindex="0"><noscript><p>Ative o JavaScript para ver o cardápio, ou peça direto pelo WhatsApp (51) 99999-0000.</p></noscript></div>
+          <p class="menu-note">Todos os burgers vêm com pão brioche artesanal. Trocas e observações? Escreve na mensagem do pedido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="delivery" aria-labelledby="del-t">
+    <div class="wrap">
+      <span class="eyebrow rv">Delivery</span>
+      <h2 class="h2 rv" id="del-t">Da brasa pra tua<br>casa em 3 passos.</h2>
+      <ol class="steps">
+        <li class="rv"><h3>Escolhe</h3><p>Navega pelo cardápio e adiciona o que bater a fome. O total já aparece na hora.</p></li>
+        <li class="rv"><h3>Manda no WhatsApp</h3><p>Teu pedido vai prontinho na mensagem. A gente confirma endereço e pagamento (Pix, cartão ou dinheiro).</p></li>
+        <li class="rv"><h3>Recebe quentinho</h3><p>Embalagem térmica e entrega em média em 40 minutos. Só abrir e ser feliz.</p></li>
+      </ol>
+      <div class="delivery">
+        <div class="zone rv">
+          <h3>Bairros atendidos</h3>
+          <p>Taxa a partir de R$ 5,00. Acima de R$ 120, a entrega em NH é por nossa conta.</p>
+          <ul class="tags" aria-label="Bairros de Novo Hamburgo">
+            <li>Centro</li><li>Hamburgo Velho</li><li>Rio Branco</li><li>Pátria Nova</li><li>Ideal</li><li>Operário</li><li>Rondônia</li><li>Primavera</li><li>Canudos</li><li>Vila Nova</li>
+          </ul>
+          <ul class="tags" aria-label="Cidades da região">
+            <li class="out">Campo Bom</li><li class="out">Estância Velha</li><li class="out">São Leopoldo (consulte)</li>
+          </ul>
+          <a class="btn ifood" href="#">Também estamos no iFood</a>
+        </div>
+        <figure class="combo-pic rv" style="margin:0">
+          <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=70" width="800" height="600" loading="lazy" decoding="async" alt="Hambúrguer com alface, tomate e cebola ao lado de um copo de batatas fritas rústicas">
+          <p><strong>Combo de terça a quinta</strong>Burger + fritas rústicas + refri com 15% off pedindo pelo site.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="avaliacoes" aria-labelledby="rev-t" style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow rv">Quem prova, volta</span>
+      <h2 class="h2 rv" id="rev-t">O que a galera<br>de NH anda dizendo.</h2>
+      <div class="reviews">
+        <figure class="rev rv"><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>“O Colonial é absurdo. Queijo colonial com cebola caramelizada, nunca mais pedi de outro lugar.”</blockquote><figcaption>Camila R. · Hamburgo Velho</figcaption></figure>
+        <figure class="rev rv"><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>“Pedi pelo WhatsApp, chegou em 35 minutos e ainda quente. Atendimento nota 10.”</blockquote><figcaption>Diego M. · Centro</figcaption></figure>
+        <figure class="rev rv"><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>“Ponto da carne perfeito e a polenta frita é crocante de verdade. Virou o nosso sábado.”</blockquote><figcaption>Fernanda e Lucas · Campo Bom</figcaption></figure>
+      </div>
+      <p class="g-score rv"><b>4,8</b><span><span class="stars" aria-hidden="true">★★★★★</span><br>1.200 avaliações</span></p>
+    </div>
+  </section>
+
+  <section id="local" aria-labelledby="loc-t" style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow rv">Vem comer aqui</span>
+      <h2 class="h2 rv" id="loc-t">Salão, chopp gelado<br>e cheiro de brasa.</h2>
+      <div class="loc">
+        <a class="map rv" href="https://maps.google.com/?q=Novo+Hamburgo,+RS" target="_blank" rel="noopener" aria-label="Abrir localização no Google Maps">
+          <span class="pin"><span class="pin-dot"><i></i></span><span class="pin-lbl">Brasa Burger · Centro de NH</span></span>
+        </a>
+        <div class="info rv">
+          <h3>Brasa Burger</h3>
+          <address class="addr">Av. Pedro Adams Filho, 1234 – Centro<br>Novo Hamburgo/RS</address>
+          <p class="status" id="status" role="status">Ter–Dom · 18h às 23h30</p>
+          <table class="hours">
+            <caption class="sr">Horário de funcionamento</caption>
+            <tbody>
+              <tr data-d="2"><th scope="row">Terça a quinta</th><td>18h – 23h30</td></tr>
+              <tr data-d="5"><th scope="row">Sexta e sábado</th><td>18h – 23h30</td></tr>
+              <tr data-d="0"><th scope="row">Domingo</th><td>18h – 23h30</td></tr>
+              <tr data-d="1"><th scope="row">Segunda</th><td>Fechado</td></tr>
+            </tbody>
+          </table>
+          <div class="btns">
+            <a class="btn btn-ghost" href="https://maps.google.com/?q=Novo+Hamburgo,+RS" target="_blank" rel="noopener">Abrir no Google Maps</a>
+            <a class="btn btn-ghost" href="tel:+5551999990000">(51) 99999-0000</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-final" aria-labelledby="cta-t">
+    <div class="wrap">
+      <h2 class="rv" id="cta-t">Bateu a fome?</h2>
+      <p class="rv">A chapa tá quente de terça a domingo, das 18h às 23h30.</p>
+      <a class="btn btn-wa rv" data-wa="Olá, Brasa Burger! Vim pelo site e quero fazer um pedido." href="https://wa.me/5551999990000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir no WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="logo" href="#topo" aria-label="Brasa Burger, voltar ao topo">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#FF5A1F" d="M16 2c1.5 5-3.5 7.3-3.5 11.8 0 1.8 1 3.2 2.3 3.9-.4-2.4 1-4.4 2.9-5.8-.3 3.2 3.8 4.6 3.8 8.3A5.7 5.7 0 0 1 16 26a7.5 7.5 0 0 1-7.5-7.5C8.5 11 16 8.7 16 2Z"/><rect x="5" y="27" width="22" height="3" rx="1.5" fill="#F6EBDD"/></svg>Brasa
+      </a>
+      <ul class="social" style="margin-top:18px" aria-label="Redes sociais">
+        <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a></li>
+        <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg></a></li>
+        <li><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3a7 7 0 0 1-3.9-1.2v6.2c0 3.9-4.2 6.3-7.5 4.4-3.4-1.9-3-7.3.9-8.4.6-.2 1.2-.2 1.8-.2v3.1c-.3 0-.6 0-.9.1-1.7.4-2 2.8-.4 3.6 1.4.8 3.2-.2 3.2-1.9V3h2.9Z"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>© 2026 Brasa Burger · Novo Hamburgo/RS</span>
+      <span class="credit">Projeto conceitual de portfólio — empresa fictícia · Site feito por <a href="../">Gabriel Machado</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="order" id="order" aria-live="polite">
+  <div class="order-inner">
+    <div class="order-list" id="order-list">
+      <ul id="order-items"></ul>
+      <div class="order-tools"><span id="order-total-line"></span><button type="button" id="order-clear">Limpar pedido</button></div>
+    </div>
+    <div class="order-row">
+      <button class="order-toggle" type="button" id="order-toggle" aria-expanded="false" aria-controls="order-list" aria-label="Ver itens do pedido">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m6 15 6-6 6 6"/></svg>
+        <span class="order-count" id="order-count">0</span>
+      </button>
+      <a class="order-go" id="order-go" href="https://wa.me/5551999990000" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-wa"/></svg>
+        <span class="t">Finalizar pedido no WhatsApp<small id="order-sum"></small></span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var d=document, WA='5551999990000', U='https://images.unsplash.com/photo-', Q='?auto=format&fit=crop&w=800&q=70';
+  d.documentElement.classList.add('js');
+  var brl=function(v){return 'R$ '+v.toFixed(2).replace('.',',')};
+  var wa=function(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)};
+  d.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa(a.dataset.wa)});
+
+  /* ===== Cardápio: edite aqui ===== */
+  var MENU=[
+    {cat:'Burgers',sub:'Blend 180g na brasa, pão brioche da casa',img:'1553979459-d2229ba7433b',alt:'Hambúrguer duplo com bacon e cheddar',items:[
+      ['classico','Brasa Clássico','Blend 180g, cheddar, alface, tomate e maionese da casa.',32.90],
+      ['duplo-bacon','Duplo Bacon','2 blends de 120g, cheddar inglês, bacon crocante e maionese de alho assado.',42.90],
+      ['colonial','Colonial','Blend 180g, queijo colonial, cebola caramelizada na cerveja e picles.',39.90],
+      ['chicken','Chicken Crocante','Sobrecoxa empanada no panko, coleslaw e barbecue defumado.',34.90],
+      ['smash','Smash Duplo','2 smash de 90g, queijo prato, cebola na chapa e molho especial.',29.90],
+      ['veggie','Veggie da Brasa','Burger de grão-de-bico e cogumelos, queijo, rúcula e tomate seco.',33.90]]},
+    {cat:'Combos',sub:'Burger + fritas + bebida, com preço amigo',img:'1594212699903-ec8a3eca50f5',alt:'Hambúrguer com batatas fritas rústicas',items:[
+      ['c-classico','Combo Clássico','Brasa Clássico + fritas rústicas + refri lata.',44.90],
+      ['c-bacon','Combo Duplo Bacon','Duplo Bacon + fritas rústicas + refri lata.',54.90],
+      ['c-smash','Combo Smash','Smash Duplo + fritas + refri lata.',39.90],
+      ['c-casal','Combo Casal','2 burgers à escolha + porção grande de fritas + 2 refris.',99.90],
+      ['c-kids','Combo Kids','Mini burger, fritas pequenas, suco e brinde surpresa.',29.90]]},
+    {cat:'Porções',sub:'Pra dividir (ou não)',img:'1630384060421-cb20d0e0649d',alt:'Batatas fritas douradas em cestinha de metal',items:[
+      ['fritas','Fritas rústicas','Batata com casca, alecrim e sal de parrilla. 400g.',19.90],
+      ['fritas-cb','Fritas cheddar & bacon','Fritas cobertas com cheddar cremoso e bacon. 450g.',29.90],
+      ['polenta','Polenta frita','Crocante por fora, cremosa por dentro, com parmesão. 400g.',22.90],
+      ['onion','Onion rings','Anéis de cebola empanados com molho barbecue.',24.90],
+      ['mandioca','Aipim frito','Aipim cozido e frito na hora, com maionese verde.',21.90]]},
+    {cat:'Bebidas',sub:'Gelada de verdade',img:'1550547660-d9450f859349',alt:'Hambúrgueres e garrafas de refrigerante sobre tábua de madeira',items:[
+      ['refri','Refrigerante lata','Coca-Cola, Coca Zero, Guaraná ou Sprite. 350ml.',6.90],
+      ['suco','Suco natural','Laranja, limão ou abacaxi com hortelã. 400ml.',9.90],
+      ['cerveja','Cerveja artesanal','IPA ou Lager de cervejaria do Vale dos Sinos. 500ml.',22.90],
+      ['mate','Chá mate gelado','Mate com limão, feito na casa. 400ml.',7.90],
+      ['agua','Água mineral','Com ou sem gás. 500ml.',4.90]]},
+    {cat:'Sobremesas',sub:'Pra fechar com chave de ouro',img:'1572490122747-3968b75cc699',alt:'Milkshake de chocolate com chantilly e biscoito',items:[
+      ['shake-ovo','Milkshake de Ovomaltine','Sorvete de creme batido com Ovomaltine crocante. 400ml.',19.90],
+      ['shake-oreo','Milkshake de Oreo','Com chantilly, calda de chocolate e Oreo. 400ml.',21.90],
+      ['brownie','Brownie com sorvete','Brownie quentinho, sorvete de creme e calda.',18.90],
+      ['churros','Churros de doce de leite','Porção com 6 mini churros recheados.',14.90]]}
+  ];
+  /* ================================= */
+
+  var byId={}; MENU.forEach(function(c){c.items.forEach(function(i){byId[i[0]]={id:i[0],name:i[1],price:i[3]}})});
+  var cart=new Map(), cur=0;
+  var chips=d.getElementById('chips'), panel=d.getElementById('panel'), img=d.getElementById('menu-img'), cap=d.getElementById('menu-cap');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  MENU.forEach(function(c,i){
+    var b=d.createElement('button');
+    b.type='button';b.className='chip';b.setAttribute('role','tab');b.id='tab-'+i;b.textContent=c.cat;
+    b.setAttribute('aria-controls','panel');
+    b.onclick=function(){show(i,true)};
+    chips.appendChild(b);
+  });
+  chips.addEventListener('keydown',function(e){
+    var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!k)return;
+    e.preventDefault(); var n=(cur+k+MENU.length)%MENU.length; show(n,true); chips.children[n].focus();
+  });
+
+  function ctl(id){
+    var q=cart.get(id)||0, it=byId[id];
+    return q? '<span class="step"><button type="button" data-dec="'+id+'" aria-label="Remover um '+it.name+'">−</button><output aria-label="Quantidade">'+q+'</output><button type="button" data-add="'+id+'" aria-label="Adicionar mais um '+it.name+'">+</button></span>'
+      : '<button class="add" type="button" data-add="'+id+'" aria-label="Adicionar '+it.name+' ao pedido"><svg aria-hidden="true"><use href="#i-plus"/></svg>Adicionar</button>';
+  }
+  function show(i,user){
+    cur=i; var c=MENU[i];
+    [].forEach.call(chips.children,function(b,j){b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+    panel.setAttribute('aria-labelledby','tab-'+i);
+    panel.innerHTML='<ul class="items">'+c.items.map(function(t){
+      return '<li class="item'+(cart.get(t[0])?' in-cart':'')+'"><h3>'+t[1]+'</h3><p>'+t[2]+'</p><span class="price"><small>R$</small>'+t[3].toFixed(2).replace('.',',')+'</span><div class="ctl" data-ctl="'+t[0]+'">'+ctl(t[0])+'</div></li>';
+    }).join('')+'</ul>';
+    var src=U+c.img+Q;
+    if(img.getAttribute('src')!==src){
+      if(user&&!reduce){img.classList.add('is-fading');var n=new Image();n.onload=n.onerror=function(){img.src=src;img.classList.remove('is-fading')};n.src=src}
+      else img.src=src;
+    }
+    img.alt=c.alt; cap.innerHTML=c.cat+'<small>'+c.sub+'</small>';
+    if(user){var b=chips.children[i];chips.scrollTo({left:b.offsetLeft-chips.offsetWidth/2+b.offsetWidth/2,behavior:reduce?'auto':'smooth'})}
+  }
+
+  var bar=d.getElementById('order'), list=d.getElementById('order-items'), count=d.getElementById('order-count'), sum=d.getElementById('order-sum'),
+      go=d.getElementById('order-go'), tog=d.getElementById('order-toggle'), totLine=d.getElementById('order-total-line');
+  function change(id,delta){
+    var q=(cart.get(id)||0)+delta;
+    if(q>0)cart.set(id,q);else cart.delete(id);
+    d.querySelectorAll('[data-ctl="'+id+'"]').forEach(function(el){el.innerHTML=ctl(id);el.parentNode.classList.toggle('in-cart',q>0)});
+    render(delta>0);
+  }
+  function render(bump){
+    var n=0,t=0,lines=[],html='';
+    cart.forEach(function(q,id){var it=byId[id];n+=q;t+=q*it.price;
+      lines.push(q+'x '+it.name+' — '+brl(q*it.price));
+      html+='<li><span class="nm">'+it.name+'</span><span class="pr">'+brl(q*it.price)+'</span><span class="step"><button type="button" data-dec="'+id+'" aria-label="Remover um '+it.name+'">−</button><output>'+q+'</output><button type="button" data-add="'+id+'" aria-label="Adicionar mais um '+it.name+'">+</button></span></li>';
+    });
+    list.innerHTML=html;
+    count.textContent=n; sum.textContent=n+(n>1?' itens':' item')+' · '+brl(t);
+    totLine.textContent='Total: '+brl(t);
+    go.setAttribute('aria-label','Finalizar pedido no WhatsApp, '+n+(n>1?' itens':' item')+', total '+brl(t));
+    if(bump){count.classList.remove('bump');void count.offsetWidth;count.classList.add('bump')}
+    go.href=wa('Olá, Brasa Burger! Quero fazer um pedido pelo site:\n\n'+lines.join('\n')+'\n\n*Total: '+brl(t)+'*\n\nNome:\nEndereço (rua, número, bairro):\nPagamento (Pix, cartão ou dinheiro):\nObservações:');
+    bar.classList.toggle('is-on',n>0); d.body.classList.toggle('has-order',n>0);
+    if(!n){bar.classList.remove('is-open');tog.setAttribute('aria-expanded','false')}
+  }
+  d.addEventListener('click',function(e){
+    var a=e.target.closest('[data-add]'), r=e.target.closest('[data-dec]');
+    if(a){change(a.dataset.add,1);var s=a.closest('.sig');if(s){var c=s.querySelector('[data-add]');c.innerHTML='<svg aria-hidden="true"><use href="#i-plus"/></svg>Adicionado ✓';setTimeout(function(){c.innerHTML='<svg aria-hidden="true"><use href="#i-plus"/></svg>Adicionar'},1400)}}
+    else if(r)change(r.dataset.dec,-1);
+  });
+  tog.onclick=function(){var o=bar.classList.toggle('is-open');tog.setAttribute('aria-expanded',o)};
+  d.getElementById('order-clear').onclick=function(){cart.clear();show(cur);render()};
+  show(0);
+
+  /* Aberto agora? (horário de Brasília) */
+  try{
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),
+        g=function(k){return p.find(function(x){return x.type===k}).value},
+        wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')), m=(+g('hour')%24)*60+(+g('minute')),
+        open=wd!==1&&m>=1080&&m<1410, st=d.getElementById('status');
+    st.textContent=open?'Aberto agora · fecha às 23h30':(wd===1||(wd===0&&m>=1410))?'Fechado · abre terça às 18h':m<1080?'Fechado · abre hoje às 18h':'Fechado · abre amanhã às 18h';
+    if(open)st.classList.add('open');
+    var row=wd===0?0:wd===1?1:wd>=5?5:2; d.querySelector('.hours tr[data-d="'+row+'"]').classList.add('today');
+  }catch(e){}
+
+  /* header + reveal */
+  var hdr=d.querySelector('.hdr');
+  addEventListener('scroll',function(){hdr.classList.toggle('is-scrolled',scrollY>8)},{passive:true});
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0});
+    d.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  }else d.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
