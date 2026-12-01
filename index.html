@@ -605,6 +605,12 @@ const EXEMPLOS = [
     desc: 'Combinados, temakis e hot rolls num visual escuro e elegante que valoriza cada peça.' },
   { pasta: 'confeitaria',  nome: 'Hortênsia & Açúcar', tipo: 'Confeitaria e café', cidade: 'Canela/RS',     cor: '#E7A9A3',
     desc: 'Bolos e doces com um montador de bolo por encomenda que já calcula o preço e chama no WhatsApp.' },
+  { pasta: 'acaiteria',    nome: 'Molhe Açaí',       tipo: 'Açaí e sorvetes',   cidade: 'Torres/RS',          cor: '#FFD93D',
+    desc: 'Visual pop de praia com um montador de copo que enche na tela e manda o pedido pronto no WhatsApp.' },
+  { pasta: 'padaria',      nome: 'Casa Lehmann',     tipo: 'Padaria e café colonial', cidade: 'Ivoti/RS',     cor: '#4A6BE0',
+    desc: 'Louça azul da colônia alemã, horário das fornadas ao vivo e reserva do café colonial pelo WhatsApp.' },
+  { pasta: 'marmitaria',   nome: 'Tempero da Ilma',  tipo: 'Comida caseira e marmitas', cidade: 'Porto Alegre/RS', cor: '#3FA77A',
+    desc: 'Prato do dia com contagem até o fim dos pedidos, cardápio da semana e marmita montada direto no WhatsApp.' },
 ];
 
 /* ========================================================== */
@@ -643,7 +649,7 @@ const EXEMPLOS = [
   $('#ano').textContent = new Date().getFullYear();
 
   /* ---------- Faixa de tipos ---------- */
-  const tipos = ['Restaurantes', 'Lancherias', 'Cafés', 'Hamburguerias', 'Pizzarias', 'Sushi', 'Confeitarias', 'Padarias', 'Food trucks'];
+  const tipos = ['Restaurantes', 'Lancherias', 'Cafés', 'Hamburguerias', 'Pizzarias', 'Sushi', 'Confeitarias', 'Padarias', 'Açaíterias', 'Marmitarias', 'Cafés coloniais', 'Food trucks'];
   const linha = tipos.map((t) => esc(t) + ' <i></i>').join(' ');
   $('#ticker').innerHTML = '<span>' + linha + '</span><span>' + linha + '</span>';
 

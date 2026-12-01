@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Molhe Açaí · Açaí e sorvetes na beira do Molhe — Torres/RS</title>
+<meta name="description" content="Açaí batido na hora, sorvete artesanal e picolé de fruta em Torres/RS. Monte teu copo no site e peça pelo WhatsApp — a gente entrega na orla.">
+<meta name="theme-color" content="#FFD93D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='21' fill='%23FF5C8A' stroke='%232A0B3C' stroke-width='3'/%3E%3Ccircle cx='24' cy='19' r='7' fill='%23FFD93D' stroke='%232A0B3C' stroke-width='2.5'/%3E%3Cpath d='M7 30q4.25-4 8.5 0t8.5 0 8.5 0 8.5 0' fill='none' stroke='%232A0B3C' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gabarito:wght@400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sun: #FFD93D;
+    --ink: #2A0B3C;
+    --pink: #FF5C8A;
+    --mint: #5ED6A0;
+    --orange: #FF8A3D;
+    --paper: #FFFCF2;
+    --b: 3px solid var(--ink);
+    --sh: 6px 6px 0 var(--ink);
+    --sh-sm: 4px 4px 0 var(--ink);
+    --disp: "Bagel Fat One", "Arial Black", system-ui, sans-serif;
+    --body: "Gabarito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --gutter: clamp(16px, 4vw, 48px);
+    --pop: cubic-bezier(.3, 1.6, .5, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--sun); color: var(--ink);
+    font: 400 17px/1.5 var(--body);
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
+  }
+  a { color: inherit; }
+  img, svg { display: block; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 8px; }
+  .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  section { scroll-margin-top: 84px; }
+
+  /* ---------- Botões ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 56px; padding: 0 24px;
+    border: var(--b); border-radius: 14px; background: var(--paper); color: var(--ink);
+    font: 800 17px/1 var(--body); text-decoration: none; white-space: nowrap; cursor: pointer;
+    box-shadow: var(--sh);
+    transition: transform .12s ease, box-shadow .12s ease, background-color .15s;
+  }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+  .btn:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
+  .btn-pink { background: var(--pink); }
+  .btn-mint { background: var(--mint); }
+  .btn-sun { background: var(--sun); }
+  .btn-ink { background: var(--ink); color: var(--sun); }
+  .btn-sm { min-height: 46px; padding: 0 18px; font-size: 15.5px; box-shadow: var(--sh-sm); border-radius: 12px; }
+  .btn-sm:hover { box-shadow: 6px 6px 0 var(--ink); }
+  .btn-sm:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+  .btn-block { width: 100%; }
+
+  /* ---------- Topo ---------- */
+  .top { position: sticky; top: 0; z-index: 40; background: var(--sun); border-bottom: var(--b); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 74px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo svg { width: 46px; height: 46px; flex: none; }
+  .logo b { display: block; font: 400 27px/0.9 var(--disp); letter-spacing: -.01em; }
+  .logo small { display: block; font: 700 11.5px/1.2 var(--body); letter-spacing: .12em; text-transform: uppercase; margin-top: 3px; }
+  .nav { display: flex; align-items: center; gap: 26px; }
+  .nav a.l { font-weight: 700; font-size: 16px; text-decoration: none; padding: 4px 0; background: linear-gradient(var(--ink), var(--ink)) 0 100% / 0 3px no-repeat; transition: background-size .2s; }
+  .nav a.l:hover { background-size: 100% 3px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden; padding: clamp(36px, 5vw, 64px) 0 0;
+    background-image: radial-gradient(rgba(42, 11, 60, .13) 1.6px, transparent 1.8px);
+    background-size: 22px 22px;
+  }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 24px 48px; align-items: center; }
+  .kick {
+    display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px;
+    padding: 8px 14px; background: var(--paper); border: var(--b); border-radius: 999px;
+    font-weight: 700; font-size: 14.5px; box-shadow: var(--sh-sm); transform: rotate(-1.5deg);
+  }
+  .kick i { width: 10px; height: 10px; border-radius: 50%; background: var(--mint); border: 2px solid var(--ink); }
+  h1 {
+    margin: 0; font: 400 clamp(54px, 7.2vw, 112px)/.88 var(--disp); letter-spacing: -.025em;
+  }
+  h1 span { display: block; }
+  h1 .big { font-size: 1.42em; line-height: .82; }
+  h1 .chip {
+    display: inline-block; margin: .1em 0 .12em -.04em; padding: .04em .2em .12em;
+    background: var(--pink); border: var(--b); border-radius: .16em; box-shadow: var(--sh);
+    transform: rotate(-3deg);
+  }
+  h1 .mar { position: relative; display: inline-block; }
+  h1 .mar svg { position: absolute; left: -2%; bottom: -.1em; width: 104%; height: .26em; }
+  .lead { margin: 26px 0 0; max-width: 31em; font-size: clamp(17px, 1.5vw, 19.5px); font-weight: 500; }
+  .lead b { font-weight: 800; }
+  .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 30px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; }
+  .facts li { padding: 6px 12px; border: 2.5px solid var(--ink); border-radius: 10px; background: var(--paper); font-weight: 700; font-size: 14px; }
+  .facts li:nth-child(2) { background: var(--mint); transform: rotate(1.5deg); }
+  .facts li:nth-child(3) { background: var(--orange); transform: rotate(-1deg); }
+
+  .art { position: relative; width: 100%; max-width: 540px; aspect-ratio: 1; justify-self: center; }
+  .art .ring { position: absolute; inset: 0; border: 3px dashed var(--ink); border-radius: 50%; animation: spin 60s linear infinite; }
+  .art .sol { position: absolute; inset: 7%; border-radius: 50%; background: var(--orange); border: var(--b); box-shadow: 10px 10px 0 var(--ink); }
+  .art .sol::after { content: ""; position: absolute; inset: 14%; border-radius: 50%; border: 3px solid rgba(42, 11, 60, .18); }
+  .art .copo { position: absolute; left: 50%; bottom: 3%; width: 68%; margin-left: -34%; animation: boia 5s ease-in-out infinite; }
+  .art .copo svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(8px 8px 0 rgba(42, 11, 60, .9)); }
+  .stk {
+    position: absolute; display: grid; place-items: center; text-align: center;
+    border: var(--b); box-shadow: var(--sh-sm);
+    font: 400 15px/1 var(--disp); letter-spacing: .01em;
+  }
+  .stk-a { left: -2%; top: 10%; width: 118px; height: 118px; border-radius: 50%; background: var(--mint); transform: rotate(-14deg); font-size: 17px; }
+  .stk-b { right: -3%; top: 26%; width: 132px; height: 132px; border: 0; box-shadow: none; transform: rotate(10deg); }
+  .stk-b svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .stk-b span { position: relative; font-size: 14px; line-height: 1.05; }
+  .stk-c { right: 2%; bottom: 8%; padding: 10px 14px; border-radius: 12px; background: var(--paper); transform: rotate(7deg); font: 800 15px/1.15 var(--body); }
+  .stk-c b { display: block; font: 400 24px/1 var(--disp); }
+  .stk-a, .stk-c { animation: balanca 6s ease-in-out infinite; }
+
+  .onda { display: block; width: 100%; height: 64px; margin-top: clamp(20px, 3vw, 36px); }
+
+  /* ---------- Fitas ---------- */
+  .fitas { position: relative; height: 172px; overflow: hidden; background: var(--mint); border-bottom: var(--b); margin-top: -2px; }
+  .fita {
+    position: absolute; left: -10%; width: 120%; border-block: var(--b);
+    display: flex; overflow: hidden; white-space: nowrap;
+  }
+  .fita-1 { top: 26px; background: var(--ink); color: var(--sun); transform: rotate(-2.6deg); z-index: 2; }
+  .fita-2 { top: 86px; background: var(--pink); color: var(--ink); transform: rotate(2deg); }
+  .fita-trilho { display: flex; flex: none; animation: corre 32s linear infinite; }
+  .fita-2 .fita-trilho { animation-direction: reverse; animation-duration: 40s; }
+  .fita span { display: inline-flex; align-items: center; gap: 22px; padding: 12px 22px 14px 0; font: 400 30px/1 var(--disp); letter-spacing: .01em; }
+  .fita span::after { content: ""; width: 20px; height: 20px; flex: none; background: currentColor; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+
+  /* ---------- Cabeçalhos de seção ---------- */
+  .sec { padding: clamp(64px, 9vw, 116px) 0; }
+  .sec-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 48px; margin-bottom: clamp(32px, 4.5vw, 56px); }
+  .tag {
+    display: inline-block; padding: 6px 12px; margin-bottom: 14px;
+    background: var(--ink); color: var(--sun); border-radius: 8px;
+    font: 800 13px/1.2 var(--body); letter-spacing: .12em; text-transform: uppercase; transform: rotate(-2deg);
+  }
+  h2 { margin: 0; font: 400 clamp(44px, 6.4vw, 92px)/.9 var(--disp); letter-spacing: -.02em; }
+  .sec-h p { margin: 0; max-width: 29em; font-size: 18px; font-weight: 500; }
+
+  /* ---------- Monte teu copo ---------- */
+  .monte { background: var(--paper); border-bottom: var(--b); background-image: radial-gradient(rgba(42, 11, 60, .07) 1.6px, transparent 1.8px); background-size: 22px 22px; }
+  .monte h2 em { font-style: normal; color: var(--pink); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; }
+  .monte-grid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .copo-card {
+    position: sticky; top: 98px;
+    background: var(--sun); border: var(--b); border-radius: 26px; box-shadow: 10px 10px 0 var(--ink);
+    padding: 20px 22px 24px;
+  }
+  .copo-top { display: flex; justify-content: space-between; align-items: center; }
+  .copo-top .badge { padding: 5px 12px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--paper); font-weight: 800; font-size: 14px; }
+  .copo-top .mini { font-weight: 700; font-size: 14px; }
+  .copo-vis { position: relative; margin: 6px auto 0; width: 82%; max-width: 290px; }
+  .copo-vis::before { content: ""; position: absolute; left: 6%; right: 6%; bottom: 0; aspect-ratio: 1; border-radius: 50%; background: var(--mint); border: var(--b); z-index: 0; }
+  .copo-vis svg { position: relative; z-index: 1; width: 100%; height: auto; overflow: visible; }
+  .copo-vis.mexe svg { animation: mexe .45s var(--pop); }
+  .resumo { list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 3px dashed rgba(42, 11, 60, .35); font-size: 15px; display: grid; gap: 6px; }
+  .resumo li { display: flex; justify-content: space-between; gap: 12px; }
+  .resumo li span:last-child { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .resumo li.itens { display: block; color: rgba(42, 11, 60, .85); }
+  .total-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0 16px; }
+  .total-row .lbl { font-weight: 800; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+  .total { font: 400 40px/1 var(--disp); font-variant-numeric: tabular-nums; }
+  .qty { display: inline-flex; align-items: center; border: var(--b); border-radius: 12px; background: var(--paper); overflow: hidden; }
+  .qty button { width: 40px; height: 40px; border: 0; background: transparent; font: 800 22px/1 var(--body); cursor: pointer; }
+  .qty button:hover { background: var(--mint); }
+  .qty output { min-width: 36px; text-align: center; font-weight: 800; font-size: 17px; border-inline: var(--b); line-height: 40px; }
+  .qty-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; font-weight: 700; font-size: 15px; }
+
+  .passo { margin: 0 0 24px; padding: 22px 22px 24px; min-width: 0; border: var(--b); border-radius: 22px; background: #fff; box-shadow: var(--sh); }
+  .passo:last-of-type { margin-bottom: 0; }
+  .passo legend { float: left; width: 100%; padding: 0; margin: 0 0 16px; display: flex; align-items: center; gap: 12px; font: 800 20px/1.2 var(--body); }
+  .passo legend + * { clear: both; }
+  .passo legend .n { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border: var(--b); border-radius: 50%; background: var(--sun); font: 400 17px/1 var(--disp); }
+  .passo legend .cont { margin-left: auto; padding: 4px 10px; border: 2.5px solid var(--ink); border-radius: 999px; font-size: 13.5px; font-weight: 800; background: var(--mint); white-space: nowrap; }
+  .passo legend .cont.extra { background: var(--orange); }
+  .passo .nota { margin: -6px 0 14px; font-size: 14.5px; color: rgba(42, 11, 60, .78); }
+
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .opt { position: relative; display: block; }
+  .opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+  .opt-b {
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%;
+    padding: 14px 8px 12px; border: var(--b); border-radius: 16px; background: var(--paper); text-align: center;
+    transition: transform .12s ease, box-shadow .12s ease, background-color .15s;
+  }
+  .opt:hover .opt-b { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); }
+  .opt input:checked + .opt-b { background: var(--sun); transform: translate(-3px, -3px); box-shadow: 5px 5px 0 var(--ink); }
+  .opt input:focus-visible + .opt-b { outline: 3px solid var(--pink); outline-offset: 3px; }
+  .opt-b .nm { font-weight: 800; font-size: 16px; line-height: 1.15; }
+  .opt-b .pr { font: 400 19px/1 var(--disp); }
+  .opt-b .sub { font-size: 12.5px; font-weight: 700; color: rgba(42, 11, 60, .72); }
+  .opt-b .ic { margin-bottom: 6px; }
+  .opt-b .ic svg { width: auto; }
+  .sw { width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--c); flex: none; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips .opt-b { flex-direction: row; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; font-weight: 700; font-size: 15.5px; }
+  .chips .sw { width: 24px; height: 24px; }
+  .chips .opt input:checked + .opt-b { background: var(--mint); }
+  .chips .opt-b .ok { width: 0; overflow: hidden; transition: width .15s; display: inline-flex; }
+  .chips .opt input:checked + .opt-b .ok { width: 16px; }
+  .chips .opt-b .ok svg { width: 16px; height: 16px; flex: none; }
+  .chips .opt-b small { font-weight: 800; font-size: 13.5px; padding: 2px 7px; border-radius: 999px; background: var(--sun); border: 2px solid var(--ink); }
+
+  .barra { display: none; }
+  .noscript { padding: 18px; border: var(--b); border-radius: 16px; background: #fff; font-weight: 600; }
+
+  /* ---------- Queridinhos ---------- */
+  .queridos { overflow: hidden; }
+  .q-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px; list-style: none; margin: 0; padding: 0; }
+  .qcard {
+    --bg: var(--paper);
+    position: relative; display: flex; flex-direction: column; height: 100%;
+    padding: 18px 22px 24px; border: var(--b); border-radius: 24px; background: var(--bg); box-shadow: 8px 8px 0 var(--ink);
+    transform: rotate(var(--r, -1deg)); transition: transform .25s var(--pop);
+  }
+  .qcard:hover { transform: rotate(0) translateY(-6px); }
+  .q-grid li:nth-child(1) .qcard { --bg: var(--pink); --r: -1.4deg; }
+  .q-grid li:nth-child(2) .qcard { --bg: var(--mint); --r: 1.2deg; }
+  .q-grid li:nth-child(3) .qcard { --bg: var(--paper); --r: -.8deg; }
+  .q-grid li:nth-child(4) .qcard { --bg: var(--orange); --r: 1deg; }
+  .q-grid li:nth-child(5) .qcard { --bg: var(--ink); --r: -1.2deg; color: var(--sun); }
+  .q-grid li:nth-child(6) .qcard { --bg: var(--paper); --r: 1.4deg; }
+  .qcard .art-q { position: relative; height: 214px; margin: 0 0 12px; border-radius: 16px; border: var(--b); background: rgba(255, 255, 255, .45); overflow: hidden; display: grid; place-items: end center; }
+  .qcard .art-q::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(42, 11, 60, .16) 1.6px, transparent 1.8px); background-size: 16px 16px; }
+  .q-grid li:nth-child(5) .art-q { background: var(--sun); border-color: var(--sun); }
+  .qcard .art-q .mini-copo { position: relative; width: 148px; margin-bottom: -6px; }
+  .qcard .art-q svg { width: 100%; height: auto; overflow: visible; }
+  .qcard .preco {
+    position: absolute; top: -12px; right: -10px; z-index: 2; padding: 8px 12px;
+    background: var(--sun); color: var(--ink); border: var(--b); border-radius: 12px; box-shadow: var(--sh-sm);
+    font: 400 22px/1 var(--disp); transform: rotate(6deg);
+  }
+  .q-grid li:nth-child(5) .preco { background: var(--pink); }
+  .qcard h3 { margin: 4px 0 6px; font: 400 36px/.95 var(--disp); letter-spacing: -.01em; }
+  .qcard p { margin: 0 0 14px; font-size: 15.5px; font-weight: 500; }
+  .qtags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .qtags span { padding: 3px 9px; border: 2px solid currentColor; border-radius: 999px; font-size: 12.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  .qcard .btn { margin-top: auto; align-self: flex-start; }
+  .q-grid li:nth-child(5) .btn { background: var(--sun); color: var(--ink); border-color: var(--sun); box-shadow: 4px 4px 0 var(--pink); }
+
+  /* ---------- Sorvetes ---------- */
+  .sorvetes { background: var(--mint); border-block: var(--b); position: relative; }
+  .sorv-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 260px; gap: 28px; align-items: start; }
+  .quadro { border: var(--b); border-radius: 22px; background: var(--paper); box-shadow: var(--sh); overflow: hidden; }
+  .quadro h3 { margin: 0; padding: 14px 20px 12px; border-bottom: var(--b); background: var(--pink); font: 400 28px/1 var(--disp); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .quadro:nth-child(2) h3 { background: var(--orange); }
+  .quadro h3 small { font: 800 12.5px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; }
+  .quadro ul { list-style: none; margin: 0; padding: 8px 20px 14px; }
+  .quadro li { display: flex; align-items: baseline; gap: 8px; padding: 11px 0; border-bottom: 2px dashed rgba(42, 11, 60, .2); }
+  .quadro li:last-child { border-bottom: 0; }
+  .quadro li .it { font-weight: 800; font-size: 16.5px; }
+  .quadro li .it small { display: block; font-weight: 500; font-size: 13.5px; color: rgba(42, 11, 60, .75); margin-top: 2px; }
+  .quadro li .ld { flex: 1; min-width: 12px; }
+  .quadro li .vl { font: 400 19px/1 var(--disp); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .picoles { position: relative; }
+  .picoles svg { width: 100%; height: auto; overflow: visible; }
+  .sabores { margin-top: 32px; padding: 20px 22px; border: var(--b); border-radius: 22px; background: var(--sun); box-shadow: var(--sh); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+  .sabores b { font: 400 22px/1 var(--disp); margin-right: 6px; }
+  .sabores span { padding: 6px 12px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--paper); font-weight: 700; font-size: 14.5px; }
+  .sabores span.novo { background: var(--pink); }
+
+  /* ---------- Cola aqui ---------- */
+  .cola-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 32px; align-items: stretch; }
+  .mapa { border: var(--b); border-radius: 26px; overflow: hidden; box-shadow: 10px 10px 0 var(--ink); background: #FFF3C4; }
+  .mapa svg { width: 100%; height: 100%; min-height: 100%; }
+  .info { display: flex; flex-direction: column; gap: 20px; }
+  .card { border: var(--b); border-radius: 22px; background: var(--paper); box-shadow: var(--sh); padding: 22px; }
+  .card address { font-style: normal; font-weight: 800; font-size: 20px; line-height: 1.3; }
+  .card address span { display: block; font-weight: 500; font-size: 16px; margin-top: 4px; }
+  .card .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .status { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border: var(--b); border-radius: 999px; background: var(--mint); font-weight: 800; font-size: 15px; }
+  .status::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); animation: pisca 1.6s ease-in-out infinite; }
+  .status.fechado { background: var(--pink); }
+  .status.fechado::before { animation: none; }
+  .horarios { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .hor { padding: 14px 16px; border: var(--b); border-radius: 16px; background: #fff; position: relative; }
+  .hor h3 { margin: 0 0 2px; font: 400 20px/1.05 var(--disp); }
+  .hor .per { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: rgba(42, 11, 60, .7); }
+  .hor dl { margin: 10px 0 0; display: grid; gap: 4px; font-size: 15px; }
+  .hor dl div { display: flex; justify-content: space-between; gap: 8px; }
+  .hor dt { font-weight: 600; }
+  .hor dd { margin: 0; font-weight: 800; white-space: nowrap; }
+  .hor.agora { background: var(--sun); box-shadow: var(--sh-sm); }
+  .hor.agora::after { content: "agora"; position: absolute; top: -12px; right: 10px; padding: 3px 9px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--pink); font: 800 11.5px/1.2 var(--body); letter-spacing: .1em; text-transform: uppercase; transform: rotate(4deg); }
+
+  /* ---------- Rodapé ---------- */
+  .rodape { background: var(--ink); color: var(--sun); padding: clamp(56px, 7vw, 88px) 0 calc(36px + env(safe-area-inset-bottom)); overflow: hidden; }
+  .rodape .marca { margin: 0 0 .12em; font: 400 clamp(64px, 13.5vw, 210px)/.82 var(--disp); letter-spacing: -.03em; }
+  .rodape .marca span { color: var(--pink); }
+  .rod-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 32px; margin-top: 36px; padding-top: 24px; border-top: 3px solid rgba(255, 217, 61, .3); }
+  .rod-links { display: flex; flex-wrap: wrap; gap: 10px 24px; font-weight: 700; }
+  .rod-links a { text-decoration: none; }
+  .rod-links a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .legal { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: rgba(255, 217, 61, .8); text-align: right; }
+  .legal a { color: var(--sun); font-weight: 800; }
+  :where(.rodape) :focus-visible { outline-color: var(--sun); }
+
+  /* WhatsApp flutuante (celular) */
+  .flutua {
+    position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 50;
+    width: 62px; height: 62px; border-radius: 50%; display: none; place-items: center;
+    background: var(--mint); border: var(--b); box-shadow: var(--sh-sm);
+    transition: transform .25s var(--pop), opacity .2s;
+  }
+  .flutua svg { width: 30px; height: 30px; }
+  .flutua.some { transform: scale(0); opacity: 0; pointer-events: none; }
+
+  /* ---------- Animações ---------- */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes boia { 50% { transform: translateY(-12px) rotate(-1.5deg); } }
+  @keyframes balanca { 50% { transform: rotate(-6deg) translateY(-4px); } }
+  @keyframes corre { to { transform: translateX(-100%); } }
+  @keyframes pisca { 50% { opacity: .35; } }
+  @keyframes mexe { 30% { transform: rotate(-4deg) scale(1.03); } 65% { transform: rotate(3deg); } }
+  .pop { animation: pop .5s var(--pop) both; transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes pop { from { transform: translateY(-40px) scale(.2); opacity: 0; } }
+  .cup-s { transition: transform .55s var(--pop); transform-origin: 120px 312px; }
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width: 1100px) {
+    .sorv-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .picoles { display: none; }
+    .q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 899px) {
+    body { font-size: 16px; }
+    .nav a.l { display: none; }
+    .top .wrap { height: 66px; }
+    .logo svg { width: 40px; height: 40px; }
+    .logo b { font-size: 24px; }
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero-grid { gap: 0; justify-items: center; }
+    .hero-copy { display: contents; }
+    .kick { order: 1; } h1 { order: 2; } .art { order: 3; } .lead { order: 4; } .actions { order: 5; } .facts { order: 6; }
+    .lead { margin-top: 20px; }
+    .actions, .facts { justify-content: center; }
+    .art { max-width: 330px; margin-top: 18px; }
+    .stk-a { width: 96px; height: 96px; font-size: 14px; left: 0; }
+    .stk-b { width: 108px; height: 108px; right: -2%; }
+    .stk-b span { font-size: 12px; }
+    .stk-c { right: 0; font-size: 13px; }
+    .stk-c b { font-size: 20px; }
+    .onda { height: 44px; }
+    .fitas { height: 140px; }
+    .fita span { font-size: 23px; padding: 10px 18px 12px 0; gap: 18px; }
+    .fita-1 { top: 20px; } .fita-2 { top: 70px; }
+
+    .monte-grid { grid-template-columns: 1fr; gap: 24px; }
+    .copo-card { position: relative; top: 0; display: grid; grid-template-columns: 44% 1fr; gap: 6px 16px; align-items: center; padding: 16px; }
+    .copo-top { grid-column: 1 / -1; }
+    .copo-vis { width: 100%; margin: 0; }
+    .copo-card .resumo { margin: 0; padding: 0; border: 0; font-size: 14px; }
+    .copo-card .total-row, .copo-card .qty-row, .copo-card .pedir-big { display: none; }
+    .passo { padding: 18px 16px 20px; box-shadow: var(--sh-sm); }
+    .passo legend { font-size: 18px; }
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .barra {
+      position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 20;
+      display: flex; align-items: center; gap: 12px; margin-top: 20px; padding: 10px 10px 10px 8px;
+      background: var(--ink); color: var(--sun); border: var(--b); border-radius: 18px; box-shadow: 0 0 0 3px var(--sun);
+    }
+    .barra .mini-c { width: 46px; flex: none; }
+    .barra .mini-c svg { width: 100%; height: auto; overflow: visible; }
+    .barra .tt { flex: 1; min-width: 0; line-height: 1.15; }
+    .barra .tt small { display: block; font-weight: 700; font-size: 12.5px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .barra .tt b { font: 400 25px/1 var(--disp); }
+    .barra .qty { background: var(--sun); color: var(--ink); border-color: var(--sun); }
+    .barra .qty button { width: 32px; height: 38px; }
+    .barra .qty output { min-width: 26px; line-height: 38px; border-color: var(--ink); }
+    .barra .btn { min-height: 46px; padding: 0 14px; box-shadow: none; border-color: var(--sun); }
+
+    .q-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px; margin: 0 calc(var(--gutter) * -1); padding: 14px var(--gutter) 22px; scrollbar-width: none; }
+    .q-grid::-webkit-scrollbar { display: none; }
+    .q-grid li { flex: 0 0 80%; scroll-snap-align: center; }
+    .qcard h3 { font-size: 32px; }
+
+    .sorv-grid { grid-template-columns: 1fr; }
+    .quadro h3 { font-size: 24px; }
+    .cola-grid { grid-template-columns: 1fr; }
+    .mapa { aspect-ratio: 560 / 420; }
+    .legal { text-align: left; }
+    .rodape { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+    .flutua { display: grid; }
+  }
+  @media (max-width: 420px) {
+    .actions .btn { flex: 1 1 100%; }
+    .top .btn-sm span { display: none; }
+    .top .btn-sm { width: 48px; padding: 0; }
+    .horarios { grid-template-columns: 1fr; }
+    .barra .qty { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Molhe Açaí — início">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#FF5C8A" stroke="#2A0B3C" stroke-width="3"/><circle cx="24" cy="19" r="7" fill="#FFD93D" stroke="#2A0B3C" stroke-width="2.5"/><path d="M7 30q4.25-4 8.5 0t8.5 0 8.5 0 8.5 0M10 36q3.5-3.4 7 0t7 0 7 0 7 0" fill="none" stroke="#2A0B3C" stroke-width="3" stroke-linecap="round"/></svg>
+      <span><b>Molhe</b><small>açaí &amp; sorvetes · torres</small></span>
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a class="l" href="#monte">Monte teu copo</a>
+      <a class="l" href="#queridinhos">Queridinhos</a>
+      <a class="l" href="#sorvetes">Sorvetes</a>
+      <a class="l" href="#cola-aqui">Cola aqui</a>
+      <a class="btn btn-mint btn-sm" data-wa="Olá, Molhe Açaí! Vim pelo site e quero fazer um pedido." href="https://wa.me/5551900000000" target="_blank" rel="noopener" aria-label="Pedir no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span>Pedir</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero" aria-labelledby="t-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kick"><i aria-hidden="true"></i>Torres/RS · na beira do Molhe desde 2014</p>
+        <h1 id="t-hero">
+          <span class="big">Açaí</span>
+          <span><span class="chip">gelado</span></span>
+          <span>de frente</span>
+          <span>pro <span class="mar">mar.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12q12-10 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0" fill="none" stroke="#5ED6A0" stroke-width="7" stroke-linecap="round"/></svg></span></span>
+        </h1>
+        <p class="lead">Polpa grossa batida na hora e servida do jeito que <b>tu</b> quiser. Monta o teu copo aqui no site e a gente leva até o teu guarda-sol na orla.</p>
+        <div class="actions">
+          <a class="btn btn-pink" href="#monte">Monte teu copo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+          <a class="btn" data-wa="Olá, Molhe Açaí! Vim pelo site e quero fazer um pedido." href="https://wa.me/5551900000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Pedir no WhatsApp</a>
+        </div>
+        <ul class="facts" aria-label="Destaques">
+          <li>★ 4,9 no Google</li>
+          <li>Entrega na orla em ~25 min</li>
+          <li>Copo a partir de R$ 16</li>
+        </ul>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="sol"></div>
+        <div class="copo" data-copo='{"size":"1000","base":"acai","items":["ninho","granola","banana","morango","kiwi","leite-condensado"],"label":true}'></div>
+        <div class="stk stk-a">FEITO<br>NA<br>HORA</div>
+        <div class="stk stk-b">
+          <svg viewBox="0 0 120 120"><path d="M60 3l9 15 16-7 2 17 17 1-6 16 15 9-13 11 9 15-17 3 1 17-16-4-6 16-11-13-12 11-4-17-17 1 5-16-15-8 12-12-9-15 17-3-2-17 16 5 7-16z" transform="translate(-1 1)" fill="#2A0B3C"/><path d="M60 3l9 15 16-7 2 17 17 1-6 16 15 9-13 11 9 15-17 3 1 17-16-4-6 16-11-13-12 11-4-17-17 1 5-16-15-8 12-12-9-15 17-3-2-17 16 5 7-16z" fill="#FF5C8A" stroke="#2A0B3C" stroke-width="3" stroke-linejoin="round"/></svg>
+          <span>SEM<br>CONSER-<br>VANTE</span>
+        </div>
+        <div class="stk stk-c">barca de 1 litro<b>R$ 39</b></div>
+      </div>
+    </div>
+    <svg class="onda" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 30 Q 60 6 120 30 T 240 30 T 360 30 T 480 30 T 600 30 T 720 30 T 840 30 T 960 30 T 1080 30 T 1200 30 T 1320 30 T 1440 30 V64 H0Z" fill="#5ED6A0"/>
+      <path d="M0 30 Q 60 6 120 30 T 240 30 T 360 30 T 480 30 T 600 30 T 720 30 T 840 30 T 960 30 T 1080 30 T 1200 30 T 1320 30 T 1440 30" fill="none" stroke="#2A0B3C" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    </svg>
+  </section>
+
+  <div class="fitas" aria-hidden="true">
+    <div class="fita fita-1"><div class="fita-trilho" data-fita="Açaí batido na hora|Fruta de verdade|Picolé de fruta|De frente pro mar|Entrega na orla"></div></div>
+    <div class="fita fita-2"><div class="fita-trilho" data-fita="Sem xarope|Barca de 1 litro|Sorvete por quilo|Butiá da estação|Aberto todo dia no verão"></div></div>
+  </div>
+
+  <section class="sec monte" id="monte" aria-labelledby="t-monte">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <span class="tag">O carro-chefe</span>
+          <h2 id="t-monte">Monte teu <em>copo.</em></h2>
+        </div>
+        <p>Escolhe o tamanho, a base e as coberturas. O copo vai enchendo, o total aparece na hora — depois é só mandar no WhatsApp.</p>
+      </div>
+
+      <div class="monte-grid">
+        <aside class="copo-card" aria-label="Teu copo">
+          <div class="copo-top"><span class="badge" id="c-tam">500ml</span><span class="mini">teu copo ↓</span></div>
+          <div class="copo-vis" id="copo-grande"></div>
+          <ul class="resumo" id="resumo"></ul>
+          <div class="qty-row">
+            <span id="t-qtd">Quantos copos?</span>
+            <div class="qty" role="group" aria-labelledby="t-qtd">
+              <button type="button" data-q="-1" aria-label="Um copo a menos">−</button><output data-qtd>1</output><button type="button" data-q="1" aria-label="Um copo a mais">+</button>
+            </div>
+          </div>
+          <div class="total-row"><span class="lbl">Total</span><output class="total" data-total aria-live="polite">R$ 0,00</output></div>
+          <a class="btn btn-pink btn-block pedir-big" data-pedir href="https://wa.me/5551900000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Pedir no WhatsApp</a>
+        </aside>
+
+        <form class="monte-opts" id="monte-form" onsubmit="return false">
+          <noscript><p class="noscript">Ative o JavaScript para montar teu copo, ou chama a gente direto no WhatsApp: (51) 90000-0000.</p></noscript>
+          <fieldset class="passo">
+            <legend><span class="n">1</span>Tamanho</legend>
+            <div class="tiles" id="o-tam"></div>
+          </fieldset>
+          <fieldset class="passo">
+            <legend><span class="n">2</span>Base</legend>
+            <div class="tiles" id="o-base"></div>
+          </fieldset>
+          <fieldset class="passo">
+            <legend><span class="n">3</span>Complementos <span class="cont" id="cont" aria-live="polite"></span></legend>
+            <p class="nota" id="nota-comp"></p>
+            <div class="chips" id="o-comp"></div>
+          </fieldset>
+          <fieldset class="passo">
+            <legend><span class="n">4</span>Turbinar</legend>
+            <p class="nota">Pra quem não tá de dieta (ninguém tá, é verão).</p>
+            <div class="chips" id="o-turbo"></div>
+          </fieldset>
+          <fieldset class="passo">
+            <legend><span class="n">5</span>Como tu quer receber?</legend>
+            <div class="chips" id="o-entrega"></div>
+          </fieldset>
+
+          <div class="barra" aria-label="Resumo do pedido">
+            <div class="mini-c" id="copo-mini" aria-hidden="true"></div>
+            <div class="tt"><small data-tam-txt>500ml</small><b data-total>R$ 0,00</b></div>
+            <div class="qty" role="group" aria-label="Quantidade de copos">
+              <button type="button" data-q="-1" aria-label="Um copo a menos">−</button><output data-qtd>1</output><button type="button" data-q="1" aria-label="Um copo a mais">+</button>
+            </div>
+            <a class="btn btn-pink" data-pedir href="https://wa.me/5551900000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec queridos" id="queridinhos" aria-labelledby="t-quer">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <span class="tag">Prontos pra pedir</span>
+          <h2 id="t-quer">Os queridinhos.</h2>
+        </div>
+        <p>As combinações que a galera da praia pede de olho fechado. Cada um leva nome de um cantinho de Torres.</p>
+      </div>
+      <ul class="q-grid">
+        <li><article class="qcard">
+          <div class="art-q"><div class="mini-copo" data-copo='{"size":"500","base":"acai","items":["morango","banana","leite-condensado"]}'></div></div>
+          <span class="preco">R$ 27,90</span>
+          <h3>Molhe</h3>
+          <p>Açaí puro com morango, banana e leite condensado escorrendo pelo copo.</p>
+          <div class="qtags"><span>500ml</span><span>o mais pedido</span></div>
+          <a class="btn btn-ink btn-sm" data-wa="Olá, Molhe Açaí! Quero um copo Molhe (500ml, R$ 27,90) que vi no site." href="https://wa.me/5551900000000" target="_blank" rel="noopener">Pedir esse</a>
+        </article></li>
+        <li><article class="qcard">
+          <div class="art-q"><div class="mini-copo" data-copo='{"size":"700","base":"acai","items":["nutella","ninho","morango"]}'></div></div>
+          <span class="preco">R$ 39,90</span>
+          <h3>Guarita</h3>
+          <p>Camadas de Nutella e creme de Ninho no meio, morango por cima. Pesado como as falésias.</p>
+          <div class="qtags"><span>700ml</span><span>turbinado</span></div>
+          <a class="btn btn-ink btn-sm" data-wa="Olá, Molhe Açaí! Quero um copo Guarita (700ml, R$ 39,90) que vi no site." href="https://wa.me/5551900000000" target="_blank" rel="noopener">Pedir esse</a>
+        </article></li>
+        <li><article class="qcard">
+          <div class="art-q"><div class="mini-copo" data-copo='{"size":"500","base":"cupuacu","items":["kiwi","granola","leite-po"]}'></div></div>
+          <span class="preco">R$ 28,90</span>
+          <h3>Itapeva</h3>
+          <p>Creme de cupuaçu, kiwi, granola crocante e uma chuva de leite em pó.</p>
+          <div class="qtags"><span>500ml</span><span>azedinho</span></div>
+          <a class="btn btn-ink btn-sm" data-wa="Olá, Molhe Açaí! Quero um copo Itapeva (500ml, R$ 28,90) que vi no site." href="https://wa.me/5551900000000" target="_blank" rel="noopener">Pedir esse</a>
+        </article></li>
+        <li><article class="qcard">
+          <div class="art-q"><div class="mini-copo" data-copo='{"size":"300","base":"acai-banana","items":["pacoca","gotas","leite-condensado"]}'></div></div>
+          <span class="preco">R$ 19,90</span>
+          <h3>Prainha</h3>
+          <p>Açaí com banana, paçoca esfarelada, gotas de chocolate e leite condensado.</p>
+          <div class="qtags"><span>300ml</span><span>pra caminhar</span></div>
+          <a class="btn btn-ink btn-sm" data-wa="Olá, Molhe Açaí! Quero um copo Prainha (300ml, R$ 19,90) que vi no site." href="https://wa.me/5551900000000" target="_blank" rel="noopener">Pedir esse</a>
+        </article></li>
+        <li><article class="qcard">
+          <div class="art-q"><div class="mini-copo" data-copo='{"size":"1000","base":"acai","items":["nutella","ninho","morango","banana","kiwi","granola","leite-condensado"]}'></div></div>
+          <span class="preco">R$ 59,90</span>
+          <h3>Mampituba</h3>
+          <p>A barca de 1 litro com tudo que tem direito. Dá pra dividir em três. Ou não.</p>
+          <div class="qtags"><span>barca 1L</span><span>pra turma</span></div>
+          <a class="btn btn-sm" data-wa="Olá, Molhe Açaí! Quero uma barca Mampituba (1 litro, R$ 59,90) que vi no site." href="https://wa.me/5551900000000" target="_blank" rel="noopener">Pedir esse</a>
+        </article></li>
+        <li><article class="qcard">
+          <div class="art-q"><div class="mini-copo" data-copo='{"size":"500","base":"creme","items":["morango","confete","leite-condensado"]}'></div></div>
+          <span class="preco">R$ 24,90</span>
+          <h3>Fim de tarde</h3>
+          <p>Sorvete de creme com morango, confete colorido e leite condensado. Pras crianças (e pros grandes).</p>
+          <div class="qtags"><span>500ml</span><span>sem açaí</span></div>
+          <a class="btn btn-ink btn-sm" data-wa="Olá, Molhe Açaí! Quero um copo Fim de tarde (500ml, R$ 24,90) que vi no site." href="https://wa.me/5551900000000" target="_blank" rel="noopener">Pedir esse</a>
+        </article></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sorvetes" id="sorvetes" aria-labelledby="t-sorv">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <span class="tag">Tabela do quiosque</span>
+          <h2 id="t-sorv">Sorvetes &amp; picolés.</h2>
+        </div>
+        <p>Sorvete artesanal por quilo, casquinha pra ir caminhando até o Molhe e picolé de fruta que derrete devagar.</p>
+      </div>
+      <div class="sorv-grid">
+        <div class="quadro">
+          <h3>Sorvete <small>artesanal</small></h3>
+          <ul>
+            <li><span class="it">Sorvete por quilo<small>monta o pote com as caldas e coberturas</small></span><span class="ld"></span><span class="vl">R$ 69,90/kg</span></li>
+            <li><span class="it">Casquinha 1 bola</span><span class="ld"></span><span class="vl">R$ 8,00</span></li>
+            <li><span class="it">Casquinha 2 bolas</span><span class="ld"></span><span class="vl">R$ 13,00</span></li>
+            <li><span class="it">Cascão com cobertura</span><span class="ld"></span><span class="vl">R$ 16,00</span></li>
+            <li><span class="it">Sundae com calda</span><span class="ld"></span><span class="vl">R$ 18,00</span></li>
+            <li><span class="it">Milkshake 400ml<small>chocolate, morango, ninho ou ovomaltine</small></span><span class="ld"></span><span class="vl">R$ 22,00</span></li>
+            <li><span class="it">Milkshake de açaí 500ml</span><span class="ld"></span><span class="vl">R$ 25,00</span></li>
+          </ul>
+        </div>
+        <div class="quadro">
+          <h3>Picolés <small>da casa</small></h3>
+          <ul>
+            <li><span class="it">Picolé de fruta<small>limão, uva, abacaxi com hortelã, morango, coco</small></span><span class="ld"></span><span class="vl">R$ 6,00</span></li>
+            <li><span class="it">Picolé cremoso<small>ninho com Nutella, chocolate belga, doce de leite</small></span><span class="ld"></span><span class="vl">R$ 8,50</span></li>
+            <li><span class="it">Picolé de açaí<small>com leite condensado no meio</small></span><span class="ld"></span><span class="vl">R$ 9,00</span></li>
+            <li><span class="it">Picolé recheado</span><span class="ld"></span><span class="vl">R$ 10,00</span></li>
+            <li><span class="it">Caixa com 6 de fruta<small>pra levar no isopor</small></span><span class="ld"></span><span class="vl">R$ 32,00</span></li>
+          </ul>
+        </div>
+        <div class="picoles" aria-hidden="true">
+          <svg viewBox="0 0 260 360">
+            <g transform="rotate(-12 80 200)">
+              <rect x="66" y="230" width="22" height="96" rx="11" fill="#E8B873" stroke="#2A0B3C" stroke-width="3"/>
+              <path d="M36 70a41 41 0 0 1 82 0v150a12 12 0 0 1-12 12H48a12 12 0 0 1-12-12Z" fill="#FF5C8A" stroke="#2A0B3C" stroke-width="3"/>
+              <path d="M52 80v120" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+              <path d="M36 150c14 8 24-8 40 0s28-6 42 2" fill="none" stroke="#2A0B3C" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g transform="rotate(8 180 200)">
+              <rect x="168" y="242" width="22" height="96" rx="11" fill="#E8B873" stroke="#2A0B3C" stroke-width="3"/>
+              <path d="M138 84a41 41 0 0 1 82 0v150a12 12 0 0 1-12 12h-58a12 12 0 0 1-12-12Z" fill="#FFFCF2" stroke="#2A0B3C" stroke-width="3"/>
+              <g fill="#C98A3F"><circle cx="164" cy="110" r="3"/><circle cx="190" cy="130" r="3"/><circle cx="172" cy="160" r="3"/><circle cx="198" cy="186" r="3"/><circle cx="160" cy="206" r="3"/><circle cx="186" cy="222" r="3"/></g>
+              <path d="M154 96v120" stroke="#FFD93D" stroke-width="8" stroke-linecap="round" opacity=".6"/>
+            </g>
+            <g transform="rotate(-3 130 260)">
+              <rect x="118" y="290" width="22" height="66" rx="11" fill="#E8B873" stroke="#2A0B3C" stroke-width="3"/>
+              <path d="M88 170a41 41 0 0 1 82 0v108a12 12 0 0 1-12 12h-58a12 12 0 0 1-12-12Z" fill="#FF8A3D" stroke="#2A0B3C" stroke-width="3"/>
+              <path d="M88 178c10-14 22 4 34-6s24 6 34-4 14 2 14 2v14H88Z" fill="#4A1259" stroke="#2A0B3C" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="110" cy="214" r="4" fill="#2A0B3C"/><circle cx="148" cy="232" r="4" fill="#2A0B3C"/><circle cx="124" cy="256" r="4" fill="#2A0B3C"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="sabores">
+        <b>Sabores de hoje:</b>
+        <span>Chocolate belga</span><span>Ninho trufado</span><span>Morango</span><span>Flocos</span><span>Doce de leite</span><span>Maracujá</span><span>Pistache</span><span>Coco queimado</span><span>Limão siciliano</span><span class="novo">Butiá · novo</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec cola" id="cola-aqui" aria-labelledby="t-cola">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <span class="tag">Onde a gente fica</span>
+          <h2 id="t-cola">Cola aqui.</h2>
+        </div>
+        <p>Do lado do Molhe, na Praia Grande. Entregamos na orla da Prainha até a Praia da Cal — é só mandar a localização no WhatsApp.</p>
+      </div>
+      <div class="cola-grid">
+        <div class="mapa" role="img" aria-label="Mapa ilustrado: a Molhe Açaí fica na Av. Beira-Mar, perto da foz do Rio Mampituba e dos Molhes, ao norte da Guarita.">
+          <svg viewBox="0 0 560 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="560" height="420" fill="#FFF3C4"/>
+            <g stroke="rgba(42,11,60,.12)" stroke-width="12" stroke-linecap="round">
+              <path d="M40 120V420M120 110V420M200 100V420M280 96V420"/>
+              <path d="M0 170H330M0 250H320M0 330H325"/>
+            </g>
+            <path d="M372 0C352 110 392 230 356 420H392C426 230 388 110 404 0Z" fill="#FFE58A"/>
+            <path d="M404 0C388 110 426 230 392 420H560V0Z" fill="#5ED6A0" stroke="#2A0B3C" stroke-width="3"/>
+            <g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".85">
+              <path d="M450 150q10-8 20 0t20 0"/><path d="M480 230q10-8 20 0t20 0"/><path d="M440 300q10-8 20 0t20 0"/><path d="M500 110q10-8 20 0t20 0"/><path d="M470 370q10-8 20 0t20 0"/>
+            </g>
+            <path d="M-10 46C80 30 140 80 230 60S340 40 404 58" fill="none" stroke="#2A0B3C" stroke-width="30" stroke-linecap="round"/>
+            <path d="M-10 46C80 30 140 80 230 60S340 40 404 58" fill="none" stroke="#7FDDE9" stroke-width="22" stroke-linecap="round"/>
+            <g stroke-linecap="round">
+              <path d="M398 38L486 30M400 80L488 78" stroke="#2A0B3C" stroke-width="12"/>
+              <path d="M398 38L486 30M400 80L488 78" stroke="#FFFCF2" stroke-width="5"/>
+            </g>
+            <g fill="#FF8A3D" stroke="#2A0B3C" stroke-width="3" stroke-linejoin="round">
+              <path d="M392 330c14-12 34-8 40 6 8 0 14 12 6 20-6 14-30 16-44 8-12-6-14-24-2-34Z"/>
+              <path d="M434 372c8-8 22-6 26 4s-2 18-14 18-18-12-12-22Z"/>
+            </g>
+            <path d="M342 0C330 110 364 230 334 420" fill="none" stroke="rgba(42,11,60,.28)" stroke-width="14"/>
+            <g font-family="Gabarito, sans-serif" font-weight="800" fill="#2A0B3C">
+              <text x="70" y="30" font-size="15">Rio Mampituba</text>
+              <text x="438" y="20" font-size="13" text-anchor="middle">Molhes</text>
+              <text x="470" y="392" font-size="15">Guarita</text>
+              <text x="470" y="210" font-size="15" font-family="'Bagel Fat One', sans-serif" font-weight="400" fill="#2A0B3C" opacity=".55">mar</text>
+              <text transform="translate(328 300) rotate(-90)" font-size="12.5" letter-spacing="1.5">AV. BEIRA-MAR</text>
+              <text x="40" y="214" font-size="13" opacity=".55">Centro</text>
+              <text x="150" y="294" font-size="13" opacity=".55">Praia Grande</text>
+            </g>
+            <g transform="translate(372 128)">
+              <ellipse cx="0" cy="40" rx="18" ry="6" fill="rgba(42,11,60,.25)"/>
+              <path d="M0 40C-6 30-26 12-26-6a26 26 0 0 1 52 0C26 12 6 30 0 40Z" fill="#FF5C8A" stroke="#2A0B3C" stroke-width="3"/>
+              <circle cx="0" cy="-6" r="9" fill="#FFD93D" stroke="#2A0B3C" stroke-width="3"/>
+            </g>
+            <g transform="translate(184 116) rotate(-4)">
+              <rect x="0" y="0" width="158" height="44" rx="12" fill="#2A0B3C" transform="translate(4 4)"/>
+              <rect x="0" y="0" width="158" height="44" rx="12" fill="#FFFCF2" stroke="#2A0B3C" stroke-width="3"/>
+              <text x="79" y="29" text-anchor="middle" font-family="'Bagel Fat One', sans-serif" font-size="19" fill="#2A0B3C">Molhe Açaí</text>
+            </g>
+          </svg>
+        </div>
+        <div class="info">
+          <div class="card">
+            <address>Av. Beira-Mar, 0000<span>Praia Grande — Torres/RS · do lado do Molhe</span></address>
+            <div class="row">
+              <a class="btn btn-sun btn-sm" href="https://maps.google.com/?q=Torres,+RS" target="_blank" rel="noopener">Abrir no mapa ↗</a>
+              <a class="btn btn-sm" href="tel:+5551900000000">(51) 90000-0000</a>
+            </div>
+          </div>
+          <div class="card">
+            <p class="status" id="status" style="margin:0">Horários</p>
+            <div class="horarios">
+              <div class="hor" id="h-temp">
+                <h3>Temporada</h3>
+                <span class="per">dez — mar</span>
+                <dl><div><dt>Todo dia</dt><dd>10h – 23h</dd></div></dl>
+              </div>
+              <div class="hor" id="h-fora">
+                <h3>Fora de temporada</h3>
+                <span class="per">abr — nov</span>
+                <dl><div><dt>Qui a dom</dt><dd>13h – 20h</dd></div><div><dt>Seg a qua</dt><dd>fechado</dd></div></dl>
+              </div>
+            </div>
+          </div>
+          <a class="btn btn-pink" data-wa="Olá, Molhe Açaí! Vim pelo site e quero fazer um pedido." href="https://wa.me/5551900000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p class="marca" aria-hidden="true">Molhe <span>Açaí</span></p>
+    <div class="rod-row">
+      <nav class="rod-links" aria-label="Rodapé">
+        <a href="#monte">Monte teu copo</a>
+        <a href="#queridinhos">Queridinhos</a>
+        <a href="#sorvetes">Sorvetes</a>
+        <a data-wa="Olá, Molhe Açaí! Vim pelo site e quero fazer um pedido." href="https://wa.me/5551900000000" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="tel:+5551900000000">(51) 90000-0000</a>
+      </nav>
+      <div class="legal">
+        <span class="credit">Site feito por <a href="../">Gabriel Machado</a></span>
+        <span class="fiction">Projeto conceitual de portfólio — empresa fictícia.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="flutua" id="flutua" data-wa="Olá, Molhe Açaí! Vim pelo site e quero fazer um pedido." href="https://wa.me/5551900000000" target="_blank" rel="noopener" aria-label="Pedir no WhatsApp"><svg viewBox="0 0 24 24" fill="#2A0B3C" aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-wa"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.95 1.35-.5.05-.98.23-3.3-.69-2.79-1.1-4.55-3.97-4.69-4.15-.14-.18-1.12-1.49-1.12-2.85s.71-2.02.97-2.3c.25-.27.55-.34.73-.34l.53.01c.17 0 .4-.06.62.48.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.14.44.12.6-.07.16-.18.69-.8.87-1.08.18-.27.37-.23.62-.14.25.09 1.6.76 1.88.9.27.13.46.2.52.32.07.11.07.66-.17 1.33Z"/></g>
+  </defs>
+</svg>
+
+<script>
+(function () {
+  'use strict';
+  var d = document;
+  var $ = function (s, r) { return (r || d).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
+
+  /* ===== WhatsApp ===== */
+  var FONE = '5551900000000';
+  var wa = function (msg) { return 'https://wa.me/' + FONE + '?text=' + encodeURIComponent(msg); };
+  $$('[data-wa]').forEach(function (a) { a.href = wa(a.dataset.wa); });
+
+  /* ===== Fitas ===== */
+  $$('[data-fita]').forEach(function (t) {
+    var linha = t.dataset.fita.split('|').map(function (s) { return '<span>' + s + '</span>'; }).join('');
+    t.innerHTML = linha + linha;
+    t.parentNode.appendChild(t.cloneNode(true));
+  });
+
+  /* ===== Cardápio do montador: edite aqui ===== */
+  var TAMANHOS = [
+    { id: '300', nome: '300ml', preco: 16, gratis: 3, s: .74 },
+    { id: '500', nome: '500ml', preco: 22, gratis: 4, s: .84 },
+    { id: '700', nome: '700ml', preco: 28, gratis: 5, s: .93 },
+    { id: '1000', nome: 'Barca 1L', preco: 39, gratis: 6, s: 1 }
+  ];
+  var BASES = [
+    { id: 'acai', nome: 'Açaí puro', add: 0, cor: '#4A1259', topo: '#5E1E70' },
+    { id: 'acai-banana', nome: 'Açaí c/ banana', add: 0, cor: '#6B2B74', topo: '#7E3886' },
+    { id: 'cupuacu', nome: 'Cupuaçu', add: 3, cor: '#E9CF8F', topo: '#F1DCA6' },
+    { id: 'creme', nome: 'Sorvete de creme', add: 0, cor: '#FFEDB8', topo: '#FFF4D2' }
+  ];
+  var EXTRA_COMP = 2.5;
+  var ITENS = {
+    granola:            { nome: 'Granola', tipo: 'comp', cor: '#C98A3F' },
+    banana:             { nome: 'Banana', tipo: 'comp', cor: '#FFF0A6' },
+    pacoca:             { nome: 'Paçoca', tipo: 'comp', cor: '#D8AE6B' },
+    'leite-condensado': { nome: 'Leite condensado', tipo: 'comp', cor: '#FFF7E3' },
+    'leite-po':         { nome: 'Leite em pó', tipo: 'comp', cor: '#FFFFFF' },
+    confete:            { nome: 'Confete', tipo: 'comp', cor: 'conic-gradient(#FF5C8A 0 25%, #5ED6A0 0 50%, #4D7CFE 0 75%, #FF8A3D 0)' },
+    gotas:              { nome: 'Gotas de chocolate', tipo: 'comp', cor: '#4A2414' },
+    nutella:            { nome: 'Nutella', tipo: 'turbo', preco: 6, cor: '#5B2E1C' },
+    ninho:              { nome: 'Creme de Ninho', tipo: 'turbo', preco: 5, cor: '#FFF8E8' },
+    morango:            { nome: 'Morango', tipo: 'turbo', preco: 4, cor: '#FF4060' },
+    kiwi:               { nome: 'Kiwi', tipo: 'turbo', preco: 4, cor: '#7CCB5B' }
+  };
+  var ENTREGA = [
+    { id: 'orla', nome: 'Entrega na orla' },
+    { id: 'retiro', nome: 'Retiro no quiosque' }
+  ];
+
+  /* ===== Ilustração do copo ===== */
+  var INK = '#2A0B3C';
+  var CUP = 'M28 110 L60 298 Q62 310 74 310 L166 310 Q178 310 180 298 L212 110 Z';
+  var DOMO = 'M30 112 C28 90 56 72 86 72 C96 56 142 52 154 68 C184 66 212 88 210 112 Z';
+  var porId = function (lista, id) { for (var i = 0; i < lista.length; i++) if (lista[i].id === id) return lista[i]; return lista[0]; };
+
+  var g = function (arr, fn) { return arr.map(fn).join(''); };
+  var TOPOS = {
+    ninho: function () { return '<path d="M92 74C86 60 104 50 116 58C124 44 146 48 146 62C160 62 162 78 150 82L100 84C88 84 84 76 92 74Z" fill="#FFF8E8" stroke="' + INK + '" stroke-width="2.5"/>'; },
+    granola: function () {
+      return g([[60,100],[80,90],[98,100],[118,86],[136,96],[154,84],[172,94],[190,104],[108,72],[140,72],[74,106],[162,106],[48,108],[126,104]], function (p, i) {
+        return '<rect x="' + (p[0] - 4) + '" y="' + (p[1] - 3) + '" width="' + (8 + i % 3) + '" height="' + (6 + i % 2) + '" rx="2.5" transform="rotate(' + ((i * 37) % 60 - 30) + ' ' + p[0] + ' ' + p[1] + ')" fill="' + (i % 2 ? '#C98A3F' : '#A8682A') + '" stroke="' + INK + '" stroke-width="1.5"/>';
+      });
+    },
+    'leite-po': function () {
+      return g([[58,98],[72,88],[90,80],[104,90],[118,70],[130,82],[146,76],[160,88],[176,92],[190,100],[84,100],[112,100],[138,98],[166,104],[100,66],[150,66],[68,104],[124,92]], function (p) {
+        return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.2" fill="#fff"/>';
+      });
+    },
+    banana: function () {
+      return g([[70,94,0],[112,78,-10],[158,88,15],[136,104,5],[90,106,20]], function (p) {
+        return '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ')"><ellipse rx="12" ry="10" fill="#FFF0A6" stroke="' + INK + '" stroke-width="2.5"/><ellipse rx="6" ry="5" fill="none" stroke="#E5C454" stroke-width="2"/><circle r="1.4" cx="-2" fill="#8A6A2A"/><circle r="1.4" cx="2.5" cy="1.5" fill="#8A6A2A"/></g>';
+      });
+    },
+    kiwi: function () {
+      return g([[124,96],[80,80],[178,86]], function (p) {
+        var seeds = '';
+        for (var k = 0; k < 8; k++) { var a = k / 8 * Math.PI * 2; seeds += '<circle cx="' + (Math.cos(a) * 7).toFixed(1) + '" cy="' + (Math.sin(a) * 7).toFixed(1) + '" r="1.2" fill="' + INK + '"/>'; }
+        return '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><circle r="12" fill="#7CCB5B" stroke="' + INK + '" stroke-width="2.5"/><circle r="4.5" fill="#F3F6CF"/>' + seeds + '</g>';
+      });
+    },
+    morango: function () {
+      return g([[94,76,-15],[148,70,12],[186,98,20],[54,100,-25],[120,104,0]], function (p) {
+        return '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ')"><path d="M0 -12C10 -12 14 -2 10 6C7 11 2 13 0 14C-2 13 -7 11 -10 6C-14 -2 -10 -12 0 -12Z" fill="#FF4060" stroke="' + INK + '" stroke-width="2.5"/><path d="M0 -6C5 -6 6 0 4 5C2 8 -2 8 -4 5C-6 0 -5 -6 0 -6Z" fill="#FF9AAD"/><path d="M-7 -12L0 -18L7 -12" fill="#5ED6A0" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/></g>';
+      });
+    },
+    confete: function () {
+      var cores = ['#FF5C8A', '#5ED6A0', '#4D7CFE', '#FF8A3D', '#FFD93D'];
+      return g([[62,96],[84,84],[104,98],[122,76],[140,90],[160,80],[178,96],[196,106],[96,110],[150,104],[118,64],[70,108]], function (p, i) {
+        return '<rect x="' + (p[0] - 5) + '" y="' + (p[1] - 3) + '" width="10" height="6" rx="3" transform="rotate(' + ((i * 47) % 90 - 45) + ' ' + p[0] + ' ' + p[1] + ')" fill="' + cores[i % 5] + '" stroke="' + INK + '" stroke-width="1.5"/>';
+      });
+    },
+    gotas: function () {
+      return g([[66,90],[88,100],[110,82],[132,100],[150,78],[172,100],[192,98],[124,68],[98,72],[78,108]], function (p) {
+        return '<path transform="translate(' + p[0] + ' ' + p[1] + ')" d="M0 -6C3 -2 5 1 5 3A5 5 0 0 1 -5 3C-5 1 -3 -2 0 -6Z" fill="#4A2414" stroke="' + INK + '" stroke-width="1.5"/>';
+      });
+    },
+    nutella: function () {
+      var p = 'M46 96C64 78 84 100 104 80S146 64 162 82S190 92 200 100';
+      return '<path d="' + p + '" fill="none" stroke="' + INK + '" stroke-width="10" stroke-linecap="round"/><path d="' + p + '" fill="none" stroke="#5B2E1C" stroke-width="5.5" stroke-linecap="round"/>';
+    },
+    'leite-condensado': function () {
+      var p = 'M38 106C56 86 72 108 90 88S122 72 138 90S172 76 202 104';
+      return '<path d="' + p + '" fill="none" stroke="' + INK + '" stroke-width="10" stroke-linecap="round"/><path d="' + p + '" fill="none" stroke="#FFF7E3" stroke-width="5.5" stroke-linecap="round"/><path d="M150 96c0 10 2 20 0 26" fill="none" stroke="' + INK + '" stroke-width="9" stroke-linecap="round"/><path d="M150 96c0 10 2 20 0 26" fill="none" stroke="#FFF7E3" stroke-width="4.5" stroke-linecap="round"/>';
+    }
+  };
+  var ORDEM_TOPO = ['ninho', 'granola', 'leite-po', 'banana', 'kiwi', 'morango', 'confete', 'gotas', 'nutella', 'leite-condensado'];
+  var FAIXAS = {
+    pacoca: { c: '#D8AE6B', p: '#A87B3C' },
+    nutella: { c: '#5B2E1C', p: '#7A422B' },
+    ninho: { c: '#FFF8E8', p: '#E8D3A6' }
+  };
+
+  function cupInner(cfg, uid, novos) {
+    var base = porId(BASES, cfg.base);
+    var itens = cfg.items || [];
+    var tem = function (id) { return itens.indexOf(id) > -1; };
+    var faixas = itens.filter(function (id) { return FAIXAS[id]; });
+    var s = '';
+    // borda de trás + colher
+    s += '<path d="M28 110 A92 10 0 0 1 212 110" fill="none" stroke="' + INK + '" stroke-width="3"/>';
+    s += '<g><path d="M150 96 L198 18" stroke="' + INK + '" stroke-width="16" stroke-linecap="round"/><path d="M150 96 L198 18" stroke="#FF5C8A" stroke-width="9" stroke-linecap="round"/></g>';
+    // conteúdo dentro do copo
+    s += '<g clip-path="url(#' + uid + '-c)"><rect x="0" y="100" width="240" height="220" fill="' + base.cor + '"/>';
+    var n = faixas.length;
+    faixas.forEach(function (id, i) {
+      var f = FAIXAS[id];
+      var y = Math.round(126 + (i + 1) * (178 / (n + 1)) - 8);
+      var onda = 'M0 ' + y + ' q15 -7 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 v16 q-15 7 -30 0 t-30 0 t-30 0 t-30 0 t-30 0 t-30 0 t-30 0 t-30 0 Z';
+      s += '<path d="' + onda + '" fill="' + f.c + '" stroke="rgba(42,11,60,.35)" stroke-width="1.5"/>';
+      for (var k = 0; k < 9; k++) s += '<circle cx="' + (44 + k * 19 + (k % 2) * 5) + '" cy="' + (y + 5 + (k % 3) * 3) + '" r="2" fill="' + f.p + '"/>';
+    });
+    s += '<rect x="50" y="100" width="22" height="220" fill="#fff" opacity=".13" transform="rotate(-9 61 210)"/></g>';
+    // vidro
+    s += '<path d="' + CUP + '" fill="rgba(255,255,255,.12)" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>';
+    s += '<path d="M46 132 L66 284" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/>';
+    if (cfg.label) s += '<rect x="82" y="200" width="76" height="30" rx="15" fill="#FFD93D" stroke="' + INK + '" stroke-width="2.5"/><text x="120" y="221" text-anchor="middle" font-family="\'Bagel Fat One\', sans-serif" font-size="16" fill="' + INK + '">MOLHE</text>';
+    // domo
+    s += '<path d="' + DOMO + '" fill="' + base.topo + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>';
+    s += '<ellipse cx="84" cy="88" rx="16" ry="5" fill="#fff" opacity=".22" transform="rotate(-14 84 88)"/>';
+    ORDEM_TOPO.forEach(function (id) {
+      if (tem(id) && TOPOS[id]) s += '<g class="tp' + (novos && novos.indexOf(id) > -1 ? ' pop' : '') + '">' + TOPOS[id]() + '</g>';
+    });
+    // borda da frente
+    s += '<path d="M28 110 A92 10 0 0 0 212 110" fill="none" stroke="' + INK + '" stroke-width="3"/>';
+    return s;
+  }
+  var uidN = 0;
+  function cupSVG(cfg, escala) {
+    var uid = 'cp' + (++uidN);
+    var sc = escala ? porId(TAMANHOS, cfg.size).s : 1;
+    return {
+      uid: uid,
+      html: '<svg viewBox="0 0 240 320" role="presentation" focusable="false"><defs><clipPath id="' + uid + '-c"><path d="' + CUP + '"/></clipPath></defs>' +
+        '<g class="cup-s" style="transform:scale(' + sc + ')">' + cupInner(cfg, uid) + '</g></svg>'
+    };
+  }
+  $$('[data-copo]').forEach(function (el) {
+    try { el.innerHTML = cupSVG(JSON.parse(el.dataset.copo), false).html; } catch (e) { /* ignora */ }
+  });
+
+  /* ===== Montador ===== */
+  var brl = function (v) { return 'R$ ' + v.toFixed(2).replace('.', ','); };
+  var check = '<span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span>';
+  var copoIco = function (h) { return '<span class="ic"><svg viewBox="0 0 40 48" style="height:' + h + 'px" aria-hidden="true"><path d="M6 8L12 44H28L34 8Z" fill="#4A1259" stroke="#2A0B3C" stroke-width="3" stroke-linejoin="round"/><path d="M6 8q14-8 28 0" fill="#5E1E70" stroke="#2A0B3C" stroke-width="3"/></svg></span>'; };
+
+  $('#o-tam').innerHTML = TAMANHOS.map(function (t, i) {
+    return '<label class="opt"><input type="radio" name="tam" value="' + t.id + '"' + (t.id === '500' ? ' checked' : '') + '><span class="opt-b">' + copoIco(28 + i * 7) +
+      '<span class="nm">' + t.nome + '</span><span class="pr">' + brl(t.preco).replace(',00', '') + '</span><span class="sub">' + t.gratis + ' complementos grátis</span></span></label>';
+  }).join('');
+  $('#o-base').innerHTML = BASES.map(function (b) {
+    return '<label class="opt"><input type="radio" name="base" value="' + b.id + '"' + (b.id === 'acai' ? ' checked' : '') + '><span class="opt-b"><span class="sw ic" style="--c:' + b.cor + '"></span>' +
+      '<span class="nm">' + b.nome + '</span><span class="sub">' + (b.add ? '+ ' + brl(b.add) : 'sem custo') + '</span></span></label>';
+  }).join('');
+  var chip = function (id, it, nome) {
+    return '<label class="opt"><input type="checkbox" name="' + nome + '" value="' + id + '"><span class="opt-b"><span class="sw" style="--c:' + it.cor + '"></span>' + it.nome +
+      (it.preco ? ' <small>+' + brl(it.preco).replace(',00', '') + '</small>' : '') + check + '</span></label>';
+  };
+  var comp = Object.keys(ITENS).filter(function (k) { return ITENS[k].tipo === 'comp'; });
+  var turbo = Object.keys(ITENS).filter(function (k) { return ITENS[k].tipo === 'turbo'; });
+  $('#o-comp').innerHTML = comp.map(function (k) { return chip(k, ITENS[k], 'comp'); }).join('');
+  $('#o-turbo').innerHTML = turbo.map(function (k) { return chip(k, ITENS[k], 'turbo'); }).join('');
+  $('#o-entrega').innerHTML = ENTREGA.map(function (e, i) {
+    return '<label class="opt"><input type="radio" name="entrega" value="' + e.id + '"' + (i === 0 ? ' checked' : '') + '><span class="opt-b">' + e.nome + check + '</span></label>';
+  }).join('');
+  // começa com um copo já montado, pra ilustração não ficar vazia
+  ['granola', 'banana', 'leite-condensado'].forEach(function (id) { $('#o-comp input[value="' + id + '"]').checked = true; });
+
+  var form = $('#monte-form');
+  var grande = cupSVG({ size: '500', base: 'acai', items: [] }, true);
+  var mini = cupSVG({ size: '500', base: 'acai', items: [] }, false);
+  $('#copo-grande').innerHTML = grande.html;
+  $('#copo-mini').innerHTML = mini.html;
+  var qtd = 1, antes = null;
+
+  function estado() {
+    var fd = new FormData(form);
+    return { tam: porId(TAMANHOS, fd.get('tam')), base: porId(BASES, fd.get('base')), comp: fd.getAll('comp'), turbo: fd.getAll('turbo'), entrega: porId(ENTREGA, fd.get('entrega')) };
+  }
+  function atualizar() {
+    var e = estado();
+    var itens = e.comp.concat(e.turbo);
+    var novos = antes ? itens.filter(function (i) { return antes.indexOf(i) < 0; }) : [];
+    antes = itens;
+    var extras = Math.max(0, e.comp.length - e.tam.gratis);
+    var vTurbo = e.turbo.reduce(function (s, id) { return s + ITENS[id].preco; }, 0);
+    var unit = e.tam.preco + e.base.add + extras * EXTRA_COMP + vTurbo;
+    var total = unit * qtd;
+    var cfg = { size: e.tam.id, base: e.base.id, items: itens };
+
+    // copo grande (com escala) e mini
+    var gEl = $('#copo-grande .cup-s');
+    gEl.style.transform = 'scale(' + e.tam.s + ')';
+    gEl.innerHTML = cupInner(cfg, grande.uid, novos);
+    $('#copo-mini .cup-s').innerHTML = cupInner(cfg, mini.uid);
+    var vis = $('#copo-grande');
+    vis.classList.remove('mexe'); void vis.offsetWidth; vis.classList.add('mexe');
+
+    $('#c-tam').textContent = e.tam.nome;
+    $$('[data-tam-txt]').forEach(function (el) { el.textContent = e.tam.nome + ' · ' + e.base.nome + (qtd > 1 ? ' · ' + qtd + 'x' : ''); });
+    var cont = $('#cont');
+    cont.textContent = Math.min(e.comp.length, e.tam.gratis) + ' de ' + e.tam.gratis + ' grátis' + (extras ? ' + ' + extras + ' extra' : '');
+    cont.classList.toggle('extra', extras > 0);
+    $('#nota-comp').textContent = 'O ' + e.tam.nome + ' leva ' + e.tam.gratis + ' grátis. Passou disso, cada um custa ' + brl(EXTRA_COMP) + '.';
+
+    var nomes = function (ids) { return ids.map(function (id) { return ITENS[id].nome; }); };
+    var linhas = [
+      [e.tam.nome + ' · ' + e.base.nome, brl(e.tam.preco + e.base.add)]
+    ];
+    if (extras) linhas.push([extras + (extras > 1 ? ' extras' : ' extra'), '+ ' + brl(extras * EXTRA_COMP)]);
+    e.turbo.forEach(function (id) { linhas.push([ITENS[id].nome, '+ ' + brl(ITENS[id].preco)]); });
+    $('#resumo').innerHTML = linhas.map(function (l) { return '<li><span>' + l[0] + '</span><span>' + l[1] + '</span></li>'; }).join('') +
+      (e.comp.length ? '<li class="itens">Com ' + nomes(e.comp).join(', ').toLowerCase() + '</li>' : '<li class="itens">Sem complementos</li>');
+    $$('[data-total]').forEach(function (el) { el.textContent = brl(total); });
+    $$('[data-qtd]').forEach(function (el) { el.textContent = qtd; });
+
+    var msg = 'Olá, Molhe Açaí! Montei meu copo no site:\n\n' +
+      '• Tamanho: ' + e.tam.nome + '\n' +
+      '• Base: ' + e.base.nome + '\n' +
+      '• Complementos: ' + (e.comp.length ? nomes(e.comp).join(', ') : 'nenhum') + '\n' +
+      (e.turbo.length ? '• Turbinado: ' + nomes(e.turbo).join(', ') + '\n' : '') +
+      '• Quantidade: ' + qtd + '\n' +
+      '• ' + e.entrega.nome + '\n\n' +
+      'Total: ' + brl(total) + (e.entrega.id === 'orla' ? ' + entrega' : '') + '\n' +
+      (e.entrega.id === 'orla' ? 'Já te mando a localização!' : 'Passo aí pra buscar!');
+    $$('[data-pedir]').forEach(function (a) { a.href = wa(msg); });
+  }
+  form.addEventListener('change', atualizar);
+  $$('[data-q]').forEach(function (b) {
+    b.addEventListener('click', function () { qtd = Math.max(1, Math.min(20, qtd + +b.dataset.q)); atualizar(); });
+  });
+  atualizar();
+
+  /* ===== Aberto agora ===== */
+  (function () {
+    var partes = {};
+    try {
+      new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', month: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+        .formatToParts(new Date()).forEach(function (p) { partes[p.type] = p.value; });
+    } catch (e) { var dt = new Date(); partes = { weekday: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getDay()], month: String(dt.getMonth() + 1), hour: String(dt.getHours()) }; }
+    var dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(partes.weekday);
+    var mes = +partes.month, h = +partes.hour % 24;
+    var temporada = [12, 1, 2, 3].indexOf(mes) > -1;
+    var NOMES = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+    var abre = temporada ? function () { return true; } : function (x) { return [4, 5, 6, 0].indexOf(x) > -1; };
+    var ini = temporada ? 10 : 13, fim = temporada ? 23 : 20;
+    var aberto = abre(dia) && h >= ini && h < fim;
+    var txt;
+    if (aberto) txt = 'Aberto agora · até as ' + fim + 'h';
+    else if (abre(dia) && h < ini) txt = 'Fechado agora · abre hoje às ' + ini + 'h';
+    else {
+      for (var i = 1; i <= 7; i++) { var x = (dia + i) % 7; if (abre(x)) { txt = 'Fechado agora · abre ' + (i === 1 ? 'amanhã' : NOMES[x]) + ' às ' + ini + 'h'; break; } }
+    }
+    var st = $('#status');
+    st.textContent = txt;
+    st.classList.toggle('fechado', !aberto);
+    $(temporada ? '#h-temp' : '#h-fora').classList.add('agora');
+  })();
+
+  /* ===== Botão flutuante some quando a barra do montador aparece ===== */
+  /* ...e também no topo, onde o WhatsApp já está no cabeçalho (não cobre o texto do início) */
+  var flutua = $('#flutua'), noMonte = false;
+  var atualizaFlutua = function () { flutua.classList.toggle('some', noMonte || window.scrollY < 560); };
+  window.addEventListener('scroll', atualizaFlutua, { passive: true });
+  atualizaFlutua();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      en.forEach(function (x) { noMonte = x.isIntersecting; atualizaFlutua(); });
+    }, { rootMargin: '-40% 0px -40% 0px' }).observe($('#monte'));
+  }
+})();
+</script>
+</body>
+</html>
